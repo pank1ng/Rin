@@ -16,7 +16,7 @@ import { HashtagsPage } from './page/hashtags.tsx'
 import { Settings } from "./page/settings.tsx"
 import { TimelinePage } from './page/timeline'
 import { WritingPage } from './page/writing'
-import { ClientConfigContext, ConfigWrapper, defaultClientConfig } from './state/config.tsx'
+import { ClientConfigContext, ConfigWrapper, defaultClientConfig } from './state/config'
 import { Profile, ProfileContext } from './state/profile'
 import { headersWithAuth } from './utils/auth'
 import { tryInt } from './utils/int'
@@ -153,27 +153,21 @@ function App() {
             </RouteWithIndex>
 
             <RouteMe path="/user/github">
-              {_ => (
-                <TipsPage>
-                  <Tips value={t('error.api_url')} type='error' />
-                </TipsPage>
-              )}
+              <TipsPage>
+                <Tips value={t('error.api_url')} type='error' />
+              </TipsPage>
             </RouteMe>
 
             <RouteMe path="/*/user/github">
-              {_ => (
-                <TipsPage>
-                  <Tips value={t('error.api_url_slash')} type='error' />
-                </TipsPage>
-              )}
+              <TipsPage>
+                <Tips value={t('error.api_url_slash')} type='error' />
+              </TipsPage>
             </RouteMe>
 
             <RouteMe path="/user/github/callback">
-              {_ => (
-                <TipsPage>
-                  <Tips value={t('error.github_callback')} type='error' />
-                </TipsPage>
-              )}
+              <TipsPage>
+                <Tips value={t('error.github_callback')} type='error' />
+              </TipsPage>
             </RouteMe>
 
             {/* Default route in a switch */}
@@ -189,12 +183,11 @@ function App() {
 
 function RouteMe({ path, children, headerComponent, paddingClassName, requirePermission }:
   { path?: PathPattern, children: React.ReactNode | ((params: DefaultParams) => React.ReactNode), headerComponent?: React.ReactNode, paddingClassName?: string, requirePermission?: boolean }) {
-  if (requirePermission) {
-    const profile = useContext(ProfileContext);
-    const { t } = useTranslation();
-    if (!profile?.permission)
-      children = <ErrorPage error={t('error.permission_denied')} />;
-  }
+  const profile = useContext(ProfileContext);
+  const { t } = useTranslation();
+  const routeChildren = requirePermission && !profile?.permission
+    ? <ErrorPage error={t('error.permission_denied')} />
+    : children;
   return (
     <Route path={path} >
       {params => {
@@ -203,7 +196,7 @@ function RouteMe({ path, children, headerComponent, paddingClassName, requirePer
             {headerComponent}
           </Header>
           <Padding className={paddingClassName}>
-            {typeof children === 'function' ? children(params) : children}
+            {typeof routeChildren === 'function' ? routeChildren(params) : routeChildren}
           </Padding>
           <Footer />
         </>)

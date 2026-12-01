@@ -1,6 +1,6 @@
 import ReactLoading from "react-loading";
 
-export function Waiting({ for: wait, children }: { for?: any, children?: React.ReactNode }) {
+export function Waiting({ for: wait, children }: { for?: unknown, children?: React.ReactNode }) {
     return (
         <>
             {!wait ?

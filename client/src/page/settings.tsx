@@ -14,7 +14,7 @@ import {
     defaultServerConfig,
     defaultServerConfigWrapper,
     ServerConfigContext
-} from "../state/config.tsx";
+} from "../state/config";
 import {headersWithAuth} from "../utils/auth.ts";
 import '../utils/thumb.css';
 
@@ -44,8 +44,9 @@ export function Settings() {
                 const config = new ConfigWrapper(data, defaultClientConfig)
                 setClientConfig(config)
             }
-        }).catch((err: any) => {
-            showAlert(t('settings.get_config_failed$message', { message: err.message }))
+        }).catch((err: unknown) => {
+            const message = err instanceof Error ? err.message : String(err);
+            showAlert(t('settings.get_config_failed$message', { message }))
         }).finally(() => {
             setClientLoading(false);
         })
@@ -154,9 +155,9 @@ export function Settings() {
                                 await client.config.cache.delete(undefined, {
                                     headers: headersWithAuth()
                                 })
-                                    .then(({ error }: { error: any }) => {
+                                    .then(({ error }) => {
                                         if (error) {
-                                            showAlert(t('settings.cache.clear_failed$message', { message: error.message }))
+                                            showAlert(t('settings.cache.clear_failed$message', { message: String(error.value) }))
                                         }
                                     })
                             }} alertTitle={t('settings.cache.clear.confirm.title')} alertDescription={t('settings.cache.clear.confirm.desc')} />
@@ -234,7 +235,9 @@ function ItemTitle({ title }: { title: string }) {
 }
 
 function ItemSwitch({ title, description, type, configKey }: { title: string, description: string, configKey: string, type: 'client' | 'server' }) {
-    const config = type === 'client' ? useContext(ClientConfigContext) : useContext(ServerConfigContext);
+    const clientConfig = useContext(ClientConfigContext);
+    const serverConfig = useContext(ServerConfigContext);
+    const config = type === 'client' ? clientConfig : serverConfig;
     const defaultValue = config?.default<boolean>(configKey);
     const [checked, setChecked] = useState(defaultValue);
     const [loading, setLoading] = useState(false);
@@ -245,8 +248,8 @@ function ItemSwitch({ title, description, type, configKey }: { title: string, de
         if (value !== undefined) {
             setChecked(value);
         }
-    }, [config]);
-    function updateConfig(type: 'client' | 'server', key: string, value: any) {
+    }, [config, configKey]);
+    function updateConfig(type: 'client' | 'server', key: string, value: boolean) {
         const checkedValue = checked
         setChecked(!checkedValue);
         setLoading(true);
@@ -256,7 +259,7 @@ function ItemSwitch({ title, description, type, configKey }: { title: string, de
             [key]: value
         }, {
             headers: headersWithAuth()
-        }).then(({ error }: { error: any }) => {
+        }).then(({ error }) => {
             if (error) {
                 setChecked(checkedValue);
             }
@@ -301,7 +304,9 @@ function ItemSwitch({ title, description, type, configKey }: { title: string, de
 }
 
 function ItemInput({ title, configKeyTitle, description, type, configKey }: { title: string, description: string, configKeyTitle: string, configKey: string, type: 'client' | 'server' }) {
-    const config = type === 'client' ? useContext(ClientConfigContext) : useContext(ServerConfigContext);
+    const clientConfig = useContext(ClientConfigContext);
+    const serverConfig = useContext(ServerConfigContext);
+    const config = type === 'client' ? clientConfig : serverConfig;
     const defaultValue = config?.default<string>(configKey);
     const [value, setValue] = useState("");
     const [loading, setLoading] = useState(false);
@@ -315,8 +320,8 @@ function ItemInput({ title, configKeyTitle, description, type, configKey }: { ti
         if (value !== undefined) {
             setValue(value);
         }
-    }, [config]);
-    function updateConfig(type: 'client' | 'server', key: string, value: any) {
+    }, [config, configKey]);
+    function updateConfig(type: 'client' | 'server', key: string, value: string) {
         setLoading(true);
         client.config({
             type

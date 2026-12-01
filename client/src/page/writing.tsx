@@ -12,7 +12,7 @@ import {ShowAlertType, useAlert} from '../components/dialog';
 import {Checkbox, Input} from "../components/input";
 import {client} from "../main";
 import {headersWithAuth} from "../utils/auth";
-import {Cache} from '../utils/cache';
+import {Cache, useCachedState} from '../utils/cache';
 import {siteName} from "../utils/constants";
 import mermaid from 'mermaid';
 import { MarkdownEditor } from '../components/markdown_editor';
@@ -128,13 +128,13 @@ async function update({
 export function WritingPage({ id }: { id?: number }) {
   const { t } = useTranslation();
   const cache = Cache.with(id);
-  const [title, setTitle] = cache.useCache("title", "");
-  const [summary, setSummary] = cache.useCache("summary", "");
-  const [tags, setTags] = cache.useCache("tags", "");
-  const [alias, setAlias] = cache.useCache("alias", "");
+  const [title, setTitle] = useCachedState(cache, "title", "");
+  const [summary, setSummary] = useCachedState(cache, "summary", "");
+  const [tags, setTags] = useCachedState(cache, "tags", "");
+  const [alias, setAlias] = useCachedState(cache, "alias", "");
   const [draft, setDraft] = useState(false);
   const [listed, setListed] = useState(true);
-  const [content, setContent] = cache.useCache("content", "");
+  const [content, setContent] = useCachedState(cache, "content", "");
   const [createdAt, setCreatedAt] = useState<Date | undefined>(new Date());
   const [publishing, setPublishing] = useState(false)
   const { showAlert, AlertUI } = useAlert()

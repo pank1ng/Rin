@@ -33,3 +33,12 @@ dist-ssr
 *.sln
 *.sw?
 /.dev.vars
+
+# Local production captures and alternate package-manager residue
+/live.css
+/live.js
+/site.html
+/package-lock.json
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+/yarn.lock

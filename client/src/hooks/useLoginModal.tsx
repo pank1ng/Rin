@@ -15,7 +15,7 @@ export function useLoginModal(onClose?: () => void) {
             setIsOpened(false)
             onClose?.()
         }, 100)
-    }, [username, password])
+    }, [onClose])
     const LoginModal = useCallback(() => {
         return (
             <ReactModal

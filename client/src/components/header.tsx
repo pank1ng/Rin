@@ -68,7 +68,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
             </div>
             <div className="h-20"></div>
         </>
-    ), [profile, children])
+    ), [profile, children, t])
 }
 
 function NavItem({ menu, title, selected, href, when = true, onClick }: {

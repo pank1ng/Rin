@@ -41,16 +41,17 @@ export class Cache {
             localStorage.removeItem(`${this.id}/${key}`);
         });
     }
-    public useCache<T>(key: Keys, initialValue: T) {
-        const [value, setValue] = React.useState<T>(this.get(key) as T ?? initialValue);
-        const setCache = (value: T) => {
-            this.set(key, value as string);
-            setValue(value);
-        }
-        return [value, setCache] as const;
+}
+
+export function useCachedState<T>(cache: Cache, key: Keys, initialValue: T) {
+    const [value, setValue] = React.useState<T>(cache.get(key) as T ?? initialValue);
+    const setCache = (nextValue: T) => {
+        cache.set(key, nextValue as string);
+        setValue(nextValue);
     }
+    return [value, setCache] as const;
 }
 
 export function useCache<T>(key: Keys, initialValue: T) {
-    return new Cache().useCache(key, initialValue)
+    return useCachedState(new Cache(), key, initialValue)
 }

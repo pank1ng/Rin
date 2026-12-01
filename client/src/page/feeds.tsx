@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from "react"
 import { Helmet } from 'react-helmet'
 import { Link, useSearch } from "wouter"
-import { FeedCard } from "../components/feed_card"
+import { FeedCard, type FeedCardProps } from "../components/feed_card"
 import { Waiting } from "../components/loading"
 import { client } from "../main"
 import { ProfileContext } from "../state/profile"
@@ -13,7 +13,7 @@ import { usePageBodyClass } from "../hooks/usePageBodyClass";
 
 type FeedsData = {
     size: number,
-    data: any[],
+    data: FeedCardProps[],
     hasNext: boolean
 }
 
@@ -107,7 +107,7 @@ export function FeedsPage() {
                     </div>
                     <Waiting for={status === 'idle'}>
                         <div className="wauto flex flex-col ani-show liquid-stack">
-                            {feeds[listState].data.map(({ id, ...feed }: any) => (
+                            {feeds[listState].data.map(({ id, ...feed }) => (
                                 <FeedCard key={id} id={id} {...feed} />
                             ))}
                         </div>

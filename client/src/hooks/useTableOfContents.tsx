@@ -67,7 +67,7 @@ const useTableOfContents = (selector: string) => {
         return () => {
             if (io.current) io.current.disconnect()
         }
-    }, [ref])
+    }, [ref, selector])
 
     const cleanup = (newId: string) => {
         if (lastRef.current === newId) return

@@ -14,9 +14,9 @@ export const defaultServerConfig = new Map(Object.entries({
 }))
 
 export class ConfigWrapper {
-    config: any;
-    defaultConfig: Map<string, any>
-    constructor(config: any, defaultConfig: Map<string, any>) {
+    config: Record<string, unknown>;
+    defaultConfig: ReadonlyMap<string, unknown>
+    constructor(config: Record<string, unknown>, defaultConfig: ReadonlyMap<string, unknown>) {
         this.config = config;
         this.defaultConfig = defaultConfig;
     }

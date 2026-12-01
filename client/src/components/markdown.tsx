@@ -1,6 +1,6 @@
 import "katex/dist/katex.min.css";
 import React, { cloneElement, isValidElement, useEffect, useMemo, useRef } from "react";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type ExtraProps } from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import {
   base16AteliersulphurpoolLight,
@@ -38,13 +38,75 @@ const isMarkdownImageLinkAtEnd = (text: string) => {
   const match = trimmed.match(/(.*)(!\\[.*?\\]\\(.*?\\))$/s);
 
   if (match) {
-    const [, beforeImage, _] = match;
+    const [, beforeImage] = match;
 
     return beforeImage.trim().length === 0 || beforeImage.endsWith("\n");
   }
 
   return false;
 };
+
+type CodeRendererProps = React.ComponentPropsWithoutRef<'code'> & ExtraProps & {
+  colorMode: 'light' | 'dark';
+  sourceContent: string;
+};
+
+function CodeRenderer({ colorMode, sourceContent, ...props }: CodeRendererProps) {
+  const [copied, setCopied] = React.useState(false);
+  const { children, className, node, ...rest } = props;
+  const match = /language-(\w+)/.exec(className || "");
+  const curContent = sourceContent.slice(node?.position?.start.offset || 0);
+  const isCodeBlock = curContent.trimStart().startsWith("```");
+  const codeBlockStyle = {
+    fontFamily: '"Fira Code", monospace',
+    fontSize: "14px",
+    fontVariantLigatures: "normal",
+    WebkitFontFeatureSettings: '"liga" 1',
+    fontFeatureSettings: '"liga" 1',
+  };
+  const inlineCodeStyle = {
+    ...codeBlockStyle,
+    fontSize: "13px",
+  };
+  const language = match ? match[1] : "";
+
+  if (isCodeBlock) {
+    return (
+      <div className="relative group">
+        <SyntaxHighlighter
+          PreTag="div"
+          className="rounded"
+          language={language}
+          style={colorMode === "dark" ? vscDarkPlus : base16AteliersulphurpoolLight}
+          wrapLongLines={true}
+          codeTagProps={{ style: codeBlockStyle }}
+        >
+          {String(children).replace(/\n$/, "")}
+        </SyntaxHighlighter>
+        <button
+          className="absolute top-2 right-2 px-3 py-1.5 bg-w rounded-full text-sm bg-hover select-none invisible group-hover:visible"
+          onClick={() => {
+            navigator.clipboard.writeText(String(children));
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          }}
+        >
+          {copied ? "Copied!" : "Copy"}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <code
+      {...rest}
+      className={`bg-[#eff1f3] dark:bg-[#4a5061] h-[24px] px-[4px] rounded-md mx-[2px] py-[2px] text-neutral-800 dark:text-neutral-300 ${className || ""}`}
+      style={inlineCodeStyle}
+    >
+      {children}
+    </code>
+  );
+}
 
 export function Markdown({ content }: { content: string }) {
   const colorMode = useColorMode();
@@ -106,70 +168,9 @@ export function Markdown({ content }: { content: string }) {
             );
           }
         },
-        code(props) {
-          const [copied, setCopied] = React.useState(false);
-          const { children, className, node, ...rest } = props;
-          const match = /language-(\w+)/.exec(className || "");
-
-          const curContent = content.slice(node?.position?.start.offset || 0);
-          const isCodeBlock = curContent.trimStart().startsWith("```");
-
-          const codeBlockStyle = {
-            fontFamily: '"Fira Code", monospace',
-            fontSize: "14px",
-            fontVariantLigatures: "normal",
-            WebkitFontFeatureSettings: '"liga" 1',
-            fontFeatureSettings: '"liga" 1',
-          };
-
-          const inlineCodeStyle = {
-            ...codeBlockStyle,
-            fontSize: "13px",
-          };
-
-          const language = match ? match[1] : "";
-
-          if (isCodeBlock) {
-            return (
-              <div className="relative group">
-                <SyntaxHighlighter
-                  PreTag="div"
-                  className="rounded"
-                  language={language}
-                  style={
-                    colorMode === "dark"
-                      ? vscDarkPlus
-                      : base16AteliersulphurpoolLight
-                  }
-                  wrapLongLines={true}
-                  codeTagProps={{ style: codeBlockStyle }}
-                >
-                  {String(children).replace(/\n$/, "")}
-                </SyntaxHighlighter>
-                <button className="absolute top-2 right-2 px-3 py-1.5 bg-w rounded-full text-sm bg-hover select-none invisible group-hover:visible"
-                  onClick={() => {
-                    navigator.clipboard.writeText(String(children));
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 2000);
-                  }}
-                >
-                  {copied ? "Copied!" : "Copy"}
-                </button>
-              </div>
-            );
-          } else {
-            return (
-              <code
-                {...rest}
-                className={`bg-[#eff1f3] dark:bg-[#4a5061] h-[24px] px-[4px] rounded-md mx-[2px] py-[2px] text-neutral-800 dark:text-neutral-300 ${className || ""
-                  }`}
-                style={inlineCodeStyle}
-              >
-                {children}
-              </code>
-            );
-          }
-        },
+        code: (props) => (
+          <CodeRenderer {...props} colorMode={colorMode} sourceContent={content} />
+        ),
         blockquote({ children, ...props }) {
           return (
             <blockquote
@@ -295,21 +296,21 @@ export function Markdown({ content }: { content: string }) {
             </h6>
           );
         },
-        p({ children, node, ...props }) {
+        p({ children, node: _node, ...props }) {
           return (
             <p className="mt-2 py-1 text-[1.02rem] leading-8" {...props}>
               {children}
             </p>
           );
         },
-        hr({ children, ...props }) {
+        hr({ children: _children, ...props }) {
           return <hr className="my-4" {...props} />;
         },
-        table: ({ node, ...props }) => <table className="table" {...props} />,
-        th: ({ node, ...props }) => (
+        table: ({ node: _node, ...props }) => <table className="table" {...props} />,
+        th: ({ node: _node, ...props }) => (
           <th className="px-4 py-2 border bg-gray-600" {...props} />
         ),
-        td: ({ node, ...props }) => (
+        td: ({ node: _node, ...props }) => (
           <td className="px-4 py-2 border" {...props} />
         ),
         sup: ({ children, ...props }) => (
@@ -323,7 +324,7 @@ export function Markdown({ content }: { content: string }) {
           </sub>
         ),
         section({ children, ...props }) {
-          if (props.hasOwnProperty("data-footnotes")) {
+          if (Object.prototype.hasOwnProperty.call(props, "data-footnotes")) {
             props.className = `${props.className || ""} mt-8`.trim();
           }
           const modifiedChildren = React.Children.map(children, (child) => {
@@ -337,11 +338,11 @@ export function Markdown({ content }: { content: string }) {
           });
           return <section {...props}>{modifiedChildren}</section>;
         },
-        div({ children, node, ...props }) {
+        div({ children, node: _node, ...props }) {
           return <div {...props}>{children}</div>;
         },
       }}
-    />), [content])
+    />), [colorMode, content])
 
 
 

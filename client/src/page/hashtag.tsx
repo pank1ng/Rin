@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Helmet } from 'react-helmet'
 import { useTranslation } from "react-i18next"
-import { FeedCard } from "../components/feed_card"
+import { FeedCard, type FeedCardProps } from "../components/feed_card"
 import { Waiting } from "../components/loading"
 import { client } from "../main"
 import { headersWithAuth } from "../utils/auth"
@@ -13,23 +13,7 @@ type FeedsData = {
     id: number;
     createdAt: Date;
     updatedAt: Date;
-    feeds: {
-        hashtags: {
-            name: string;
-            id: number;
-        }[];
-        id: number;
-        title: string | null;
-        summary: string;
-        content: string;
-        createdAt: Date;
-        updatedAt: Date;
-        user: {
-            id: number;
-            username: string;
-            avatar: string | null;
-        };
-    }[] | undefined;
+    feeds: FeedCardProps[] | undefined;
 }
 
 export function HashtagPage({ name }: { name: string }) {
@@ -85,7 +69,7 @@ export function HashtagPage({ name }: { name: string }) {
                     </div>
                     <Waiting for={status === 'idle'}>
                         <div className="wauto flex flex-col liquid-stack">
-                            {hashtag?.feeds?.map(({ id, ...feed }: any) => (
+                            {hashtag?.feeds?.map(({ id, ...feed }) => (
                                 <FeedCard key={id} id={id} {...feed} />
                             ))}
                         </div>

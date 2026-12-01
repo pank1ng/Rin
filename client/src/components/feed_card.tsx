@@ -5,14 +5,20 @@ import {HashTag} from "./hashtag";
 import {useMemo} from "react";
 import { useLiquidSurface } from "../hooks/useLiquidSurface";
 
-export function FeedCard({ id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt }:
-    {
-        id: string, avatar?: string,
-        draft?: number, listed?: number, top?: number,
-        title: string, summary: string,
-        hashtags: { id: number, name: string }[],
-        createdAt: Date, updatedAt: Date
-    }) {
+export type FeedCardProps = {
+    id: string | number;
+    avatar?: string | null;
+    draft?: number;
+    listed?: number;
+    top?: number;
+    title: string | null;
+    summary: string;
+    hashtags: { id: number, name: string }[];
+    createdAt: Date;
+    updatedAt: Date;
+};
+
+export function FeedCard({ id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt }: FeedCardProps) {
     const { t } = useTranslation()
     const liquid = useLiquidSurface()
     return useMemo(() => (
@@ -62,5 +68,5 @@ export function FeedCard({ id, title, avatar, draft, listed, top, summary, hasht
 
             </Link>
         </>
-    ), [id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt, liquid])
+    ), [id, title, avatar, draft, listed, top, summary, hashtags, createdAt, updatedAt, liquid, t])
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Helmet } from 'react-helmet'
 import { useTranslation } from "react-i18next"
 import { Link, useSearch } from "wouter"
-import { FeedCard } from "../components/feed_card"
+import { FeedCard, type FeedCardProps } from "../components/feed_card"
 import { Waiting } from "../components/loading"
 import { client } from "../main"
 import { headersWithAuth } from "../utils/auth"
@@ -11,7 +11,7 @@ import { tryInt } from "../utils/int"
 
 type FeedsData = {
     size: number,
-    data: any[],
+    data: FeedCardProps[],
     hasNext: boolean
 }
 
@@ -70,7 +70,7 @@ export function SearchPage({ keyword }: { keyword: string }) {
                     </div>
                     <Waiting for={status === 'idle'}>
                         <div className="wauto flex flex-col">
-                            {feeds?.data.map(({ id, ...feed }: any) => (
+                            {feeds?.data.map(({ id, ...feed }) => (
                                 <FeedCard key={id} id={id} {...feed} />
                             ))}
                         </div>
