@@ -1,10 +1,18 @@
 import { eq } from "drizzle-orm";
-import Elysia, { t } from "elysia";
+import Elysia from "elysia";
 import { URL } from "url";
 import type { DB } from "../_worker";
 import { users } from "../db/schema";
 import { setup } from "../setup";
 import { getDB } from "../utils/di";
+import { githubCallbackQuerySchema } from "./userSchema";
+
+interface GitHubUser {
+    id?: number;
+    login?: string;
+    name?: string | null;
+    avatar_url?: string;
+}
 
 export function UserService() {
     const db: DB = getDB();
@@ -20,11 +28,7 @@ export function UserService() {
                     redirect_to.value = `${referer_url.protocol}//${referer_url.host}`
                     return oauth2.redirect("GitHub", { scopes: ["read:user"] })
                 })
-                .get("/github/callback", async ({ jwt, oauth2, set, store, query, cookie: { token, redirect_to, state } }) => {
-
-                    console.log('state', state.value)
-                    console.log('p_state', query.state)
-
+                .get("/github/callback", async ({ jwt, oauth2, set, store, cookie: { token, redirect_to } }) => {
                     const gh_token = await oauth2.authorize("GitHub");
                     // request https://api.github.com/user for user info
                     const response = await fetch("https://api.github.com/user", {
@@ -34,14 +38,20 @@ export function UserService() {
                             "User-Agent": "elysia"
                         },
                     });
-                    const user: any = await response.json();
+                    if (!response.ok) {
+                        throw new Error(`GitHub user request failed with status ${response.status}`);
+                    }
+                    const user = await response.json() as GitHubUser;
+                    if (!user.id || !user.login || !user.avatar_url) {
+                        throw new Error('GitHub user response is missing required fields');
+                    }
                     const profile: {
                         openid: string;
                         username: string;
                         avatar: string;
                         permission: number | null;
                     } = {
-                        openid: user.id,
+                        openid: String(user.id),
                         username: user.name || user.login,
                         avatar: user.avatar_url,
                         permission: 0
@@ -85,10 +95,7 @@ export function UserService() {
                     }
                     set.redirect = redirect_url
                 }, {
-                    query: t.Object({
-                        state: t.String(),
-                        code: t.String(),
-                    })
+                    query: githubCallbackQuerySchema
                 })
                 .get('/profile', async ({ set, uid }) => {
                     if (!uid) {
