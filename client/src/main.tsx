@@ -13,6 +13,7 @@ import './components.css'
 import { siteName } from './utils/constants'
 import { listenSystemMode } from './utils/darkModeUtils'
 import LanguageDetector from 'i18next-browser-languagedetector';
+import { ClickSpark } from './components/click_spark'
 export const endpoint = process.env.API_URL || 'http://localhost:3001'
 export const oauth_url = process.env.API_URL + '/user/github'
 export const client = treaty<Server>(endpoint)
@@ -38,7 +39,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <Helmet>
       <title>{siteName}</title>
     </Helmet>
-    <App />
+    <ClickSpark
+      sparkColor="var(--click-spark-color)"
+      sparkSize={9}
+      sparkRadius={18}
+      sparkCount={8}
+      duration={420}
+    >
+      <App />
+    </ClickSpark>
   </React.StrictMode>
 )
 Modal.setAppElement('#root');

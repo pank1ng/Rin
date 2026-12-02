@@ -224,3 +224,31 @@ a.toc-link {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+
+/* Global click feedback inspired by ReactBits Click Spark. */
+.click-spark-root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.click-spark-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+:root {
+  --click-spark-color: #4f8cff;
+}
+
+.dark {
+  --click-spark-color: #8ab4ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .click-spark-canvas {
+    display: none;
+  }
+}
