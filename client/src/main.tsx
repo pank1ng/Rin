@@ -42,9 +42,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <ClickSpark
       sparkColor="var(--click-spark-color)"
       sparkSize={9}
-      sparkRadius={18}
       sparkCount={8}
-      duration={420}
+      distance={30}
+      duration={500}
+      randomness={0.2}
+      gravity={0.2}
+      spread={360}
+      direction={0}
+      glow={0}
+      ring={false}
     >
       <App />
     </ClickSpark>
