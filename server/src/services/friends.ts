@@ -26,8 +26,8 @@ export function FriendService() {
                         where: eq(friends.accepted, 1),
                         orderBy: (friends, { asc, desc }) => [desc(friends.sort_order), asc(friends.createdAt)]
                     }));
-                const uid_num = parseInt(uid);
-                const apply_list = await db.query.friends.findFirst({ where: eq(friends.uid, uid_num ?? null) });
+                const uid_num = Number(uid);
+                const apply_list = uid ? await db.query.friends.findFirst({ where: eq(friends.uid, uid_num) }) : undefined;
                 return { friend_list, apply_list };
             })
                 .post('/', async ({ admin, uid, username, set, body: { name, desc, avatar, url } }) => {
@@ -58,7 +58,7 @@ export function FriendService() {
                             return 'Already sent';
                         }
                     }
-                    const uid_num = parseInt(uid);
+                    const uid_num = Number(uid);
                     const accepted = admin ? 1 : 0;
                     await db.insert(friends).values({
                         name,

@@ -3,6 +3,7 @@
   "pipeline": {
     "build": {
       "dependsOn": ["^build"],
+      "env": ["API_URL", "NAME", "DESCRIPTION", "AVATAR", "PAGE_SIZE"],
       "outputs": ["dist/**"]
     },
     "dev": {

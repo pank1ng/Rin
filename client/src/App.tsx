@@ -1,219 +1,51 @@
-import { useEffect, useRef, useState, useContext } from 'react'
-import { Helmet } from 'react-helmet'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Redirect, useLocation } from 'wouter'
 import { getCookie } from 'typescript-cookie'
-import { DefaultParams, PathPattern, Route, Switch } from 'wouter'
-import Footer from './components/footer'
-import { Header } from './components/header'
-import { Padding } from './components/padding'
-import useTableOfContents from './hooks/useTableOfContents.tsx'
 import { client } from './main'
 import { CallbackPage } from './page/callback'
-import { FeedPage, TOCHeader } from './page/feed'
-import { FeedsPage } from './page/feeds'
-import { FriendsPage } from './page/friends'
-import { HashtagPage } from './page/hashtag.tsx'
-import { HashtagsPage } from './page/hashtags.tsx'
-import { Settings } from "./page/settings.tsx"
-import { TimelinePage } from './page/timeline'
-import { WritingPage } from './page/writing'
-import { ClientConfigContext, ConfigWrapper, defaultClientConfig } from './state/config'
-import { Profile, ProfileContext } from './state/profile'
+import { ProfileContext, ProfileUpdateContext, ProfileStatusContext, type Profile } from './state/profile'
 import { headersWithAuth } from './utils/auth'
-import { tryInt } from './utils/int'
-import { SearchPage } from './page/search.tsx'
-import { Tips, TipsPage } from './components/tips.tsx'
-import { useTranslation } from 'react-i18next'
-import { MomentsPage } from './page/moments'
-import { ErrorPage } from './page/error.tsx'
 
-function App() {
-  const ref = useRef(false)
-  const { t } = useTranslation()
+const Basement = lazy(() =>
+  import('./page/basement_preview').then(module => ({ default: module.BasementPreviewPage }))
+)
+
+export default function App() {
+  const [location] = useLocation()
   const [profile, setProfile] = useState<Profile | undefined>()
-  const [config, setConfig] = useState<ConfigWrapper>(new ConfigWrapper({}, new Map()))
+  const [authStatus, setAuthStatus] = useState<'checking' | 'guest' | 'authenticated' | 'error'>(() => getCookie('token') ? 'checking' : 'guest')
+
   useEffect(() => {
-    // --- 自动缩放逻辑开始 ---
-    const HIGH_RES_THRESHOLD = 2560; // 定义高分屏阈值
-    const applyScaling = () => {
-      if (window.screen.width >= HIGH_RES_THRESHOLD) {
-        document.documentElement.style.fontSize = '125%'; // 应用 125% 缩放
+    if (location === '/callback') return
+    if (!getCookie('token')) { setProfile(undefined); setAuthStatus('guest'); return }
+    let active = true
+    setAuthStatus('checking')
+    void client.user.profile.get({ headers: headersWithAuth() }).then(({ data }) => {
+      if (!active) return
+      if (active && data && typeof data !== 'string') {
+        setProfile({ id: data.id, avatar: data.avatar || '', permission: data.permission, name: data.username })
+        setAuthStatus('authenticated')
       } else {
-        document.documentElement.style.fontSize = '100%'; // 恢复默认
+        setProfile(undefined); setAuthStatus('error')
       }
-    };
-    applyScaling();
-    // --- 自动缩放逻辑结束 ---
-    if (ref.current) return
-    if (getCookie('token')?.length ?? 0 > 0) {
-      client.user.profile.get({
-        headers: headersWithAuth()
-      }).then(({ data }) => {
-        if (data && typeof data !== 'string') {
-          setProfile({
-            id: data.id,
-            avatar: data.avatar || '',
-            permission: data.permission,
-            name: data.username
-          })
-        }
-      })
-    }
-    const config = sessionStorage.getItem('config')
-    if (config) {
-      const configObj = JSON.parse(config)
-      const configWrapper = new ConfigWrapper(configObj, defaultClientConfig)
-      setConfig(configWrapper)
-    } else {
-      client.config({ type: "client" }).get().then(({ data }) => {
-        if (data && typeof data !== 'string') {
-          sessionStorage.setItem('config', JSON.stringify(data))
-          const config = new ConfigWrapper(data, defaultClientConfig)
-          setConfig(config)
-        }
-      })
-    }
-    ref.current = true
-  }, [])
-  const favicon = `${process.env.API_URL}/favicon`;
+    }).catch(() => { if (active) { setProfile(undefined); setAuthStatus('error') } })
+    return () => { active = false }
+  }, [location])
+
+  if (location === '/callback') return <CallbackPage />
+  if (/^\/feed\/[^/]+$/.test(location)) {
+    let reference = location.split('/').pop()!
+    try { reference = decodeURIComponent(reference) } catch { /* Invalid legacy escape is resolved as a missing article. */ }
+    return <Redirect to={`/?room=blog&post=${encodeURIComponent(reference)}`} replace />
+  }
+  if (!['/', '/basement', '/machine'].includes(location)) return <Redirect to="/" replace />
   return (
-    <>
-      <ClientConfigContext.Provider value={config}>
-        <ProfileContext.Provider value={profile}>
-          <Helmet>
-            {favicon &&
-              <link rel="icon" href={favicon} />}
-          </Helmet>
-          <Switch>
-            <RouteMe path="/">
-              <FeedsPage />
-            </RouteMe>
-
-            <RouteMe path="/timeline">
-              <TimelinePage />
-            </RouteMe>
-            
-            <RouteMe path="/moments">
-              <MomentsPage />
-            </RouteMe>
-
-            <RouteMe path="/friends">
-              <FriendsPage />
-            </RouteMe>
-
-            <RouteMe path="/hashtags">
-              <HashtagsPage />
-            </RouteMe>
-
-            <RouteMe path="/hashtag/:name">
-              {params => {
-                return (<HashtagPage name={params.name || ""} />)
-              }}
-            </RouteMe>
-
-            <RouteMe path="/search/:keyword">
-              {params => {
-                return (<SearchPage keyword={params.keyword || ""} />)
-              }}
-            </RouteMe>
-
-            <RouteMe path="/settings" paddingClassName='mx-4' requirePermission>
-              <Settings />
-            </RouteMe>
-
-
-            <RouteMe path="/writing" paddingClassName='mx-4' requirePermission>
-              <WritingPage />
-            </RouteMe>
-
-            <RouteMe path="/writing/:id" paddingClassName='mx-4' requirePermission>
-              {({ id }) => {
-                const id_num = tryInt(0, id)
-                return (
-                  <WritingPage id={id_num} />
-                )
-              }}
-            </RouteMe>
-
-            <RouteMe path="/callback" >
-              <CallbackPage />
-            </RouteMe>
-
-            <RouteWithIndex path="/feed/:id">
-              {(params, TOC, clean) => {
-                return (<FeedPage id={params.id || ""} TOC={TOC} clean={clean} />)
-              }}
-            </RouteWithIndex>
-
-            <RouteWithIndex path="/:alias">
-              {(params, TOC, clean) => {
-                return (
-                  <FeedPage id={params.alias || ""} TOC={TOC} clean={clean} />
-                )
-              }}
-            </RouteWithIndex>
-
-            <RouteMe path="/user/github">
-              <TipsPage>
-                <Tips value={t('error.api_url')} type='error' />
-              </TipsPage>
-            </RouteMe>
-
-            <RouteMe path="/*/user/github">
-              <TipsPage>
-                <Tips value={t('error.api_url_slash')} type='error' />
-              </TipsPage>
-            </RouteMe>
-
-            <RouteMe path="/user/github/callback">
-              <TipsPage>
-                <Tips value={t('error.github_callback')} type='error' />
-              </TipsPage>
-            </RouteMe>
-
-            {/* Default route in a switch */}
-            <RouteMe>
-              <ErrorPage error={t('error.not_found')} />
-            </RouteMe>
-          </Switch>
-        </ProfileContext.Provider>
-      </ClientConfigContext.Provider>
-    </>
+    <Suspense fallback={<div className="min-h-screen bg-black"><span className="sr-only">正在载入 Soyverse</span></div>}>
+      <ProfileContext.Provider value={profile}>
+        <ProfileUpdateContext.Provider value={setProfile}>
+          <ProfileStatusContext.Provider value={authStatus}><Basement /></ProfileStatusContext.Provider>
+        </ProfileUpdateContext.Provider>
+      </ProfileContext.Provider>
+    </Suspense>
   )
 }
-
-function RouteMe({ path, children, headerComponent, paddingClassName, requirePermission }:
-  { path?: PathPattern, children: React.ReactNode | ((params: DefaultParams) => React.ReactNode), headerComponent?: React.ReactNode, paddingClassName?: string, requirePermission?: boolean }) {
-  const profile = useContext(ProfileContext);
-  const { t } = useTranslation();
-  const routeChildren = requirePermission && !profile?.permission
-    ? <ErrorPage error={t('error.permission_denied')} />
-    : children;
-  return (
-    <Route path={path} >
-      {params => {
-        return (<>
-          <Header>
-            {headerComponent}
-          </Header>
-          <Padding className={paddingClassName}>
-            {typeof routeChildren === 'function' ? routeChildren(params) : routeChildren}
-          </Padding>
-          <Footer />
-        </>)
-      }}
-    </Route>
-  )
-}
-
-
-function RouteWithIndex({ path, children }:
-  { path: PathPattern, children: (params: DefaultParams, TOC: () => JSX.Element, clean: (id: string) => void) => React.ReactNode }) {
-  const { TOC, cleanup } = useTableOfContents(".toc-content");
-  return (<RouteMe path={path} headerComponent={TOCHeader({ TOC: TOC })} paddingClassName='mx-4'>
-    {params => {
-      return children(params, TOC, cleanup)
-    }}
-  </RouteMe>)
-}
-
-export default App

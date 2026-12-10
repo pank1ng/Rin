@@ -1,0 +1,444 @@
+{
+  "source": "https://basement.studio/",
+  "capturedAt": "2026-12-07",
+  "assets": [
+    {
+      "source": "https://basement.studio/3d/models/character-model-daed86d4.glb",
+      "local": "assets/character-model-daed86d4.glb",
+      "bytes": 1017776,
+      "sha256": "daed86d47c227554eec4eaa7f110c10d3937be2c4856d0a9cec93663a3390f3d"
+    },
+    {
+      "source": "https://basement.studio/3d/models/godrays-f4cbda2b.glb",
+      "local": "assets/godrays-f4cbda2b.glb",
+      "bytes": 15832,
+      "sha256": "f4cbda2b2f378fa3c62b99a2a19183886800cd6093ad7aefa7d471500faca47e"
+    },
+    {
+      "source": "https://basement.studio/3d/models/officeItems-d6e81382.glb",
+      "local": "assets/officeItems-d6e81382.glb",
+      "bytes": 2668688,
+      "sha256": "d6e81382320b3b931dd92600270913b21a3e4da2b4937c36a7ce052034f50907"
+    },
+    {
+      "source": "https://basement.studio/3d/models/officeWireframe-d770f1ee.glb",
+      "local": "assets/officeWireframe-d770f1ee.glb",
+      "bytes": 68040,
+      "sha256": "d770f1ee0fc69b0789e9dce32082a2854db8afacf1efeb13cb29525f243f1231"
+    },
+    {
+      "source": "https://basement.studio/3d/models/outdoor-7e5bd72e.glb",
+      "local": "assets/outdoor-7e5bd72e.glb",
+      "bytes": 573148,
+      "sha256": "7e5bd72e8acbb6069c03a8964a202c3baa59c4730e5428c95397d13299e2703f"
+    },
+    {
+      "source": "https://basement.studio/3d/models/outdoorCars-d9030620.glb",
+      "local": "assets/outdoorCars-d9030620.glb",
+      "bytes": 175068,
+      "sha256": "d9030620d627154b3b41326859a41ee6415420f5c10c70e10b0f3334e8d5aed4"
+    },
+    {
+      "source": "https://basement.studio/3d/models/pet-model-6725223c.glb",
+      "local": "assets/pet-model-6725223c.glb",
+      "bytes": 150884,
+      "sha256": "6725223c0fbab2896cdde210e8aece779e6d5f2414d81307247135ad5540aebe"
+    },
+    {
+      "source": "https://basement.studio/3d/models/routingElements-dbc4fd71.glb",
+      "local": "assets/routingElements-dbc4fd71.glb",
+      "bytes": 16132,
+      "sha256": "dbc4fd71f2b5ef02f0681287670ad661336c404acff2f0d3a9b8c163b13901fe"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-00-ao-8c56cc34.jpg",
+      "local": "bakes/bake-00-ao-8c56cc34.jpg",
+      "bytes": 68726,
+      "sha256": "8c56cc34b0fdfac22175097c8816f0cb57e692e48fa0fa83643665b0961573a2"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-00-lightmap-5f8d79f7.ktx2",
+      "local": "bakes/bake-00-lightmap-5f8d79f7.ktx2",
+      "bytes": 200331,
+      "sha256": "5f8d79f7c060d829d051269fa16dc08c341221c8fa13b19692381a7181972118"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-00a-lightmap-1d893b04.ktx2",
+      "local": "bakes/bake-00a-lightmap-1d893b04.ktx2",
+      "bytes": 199883,
+      "sha256": "1d893b04ca3d9bcadccca53c481050042018ded4a2529412136aba458a2eb5f3"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-01-ao-e448b3e7.jpg",
+      "local": "bakes/bake-01-ao-e448b3e7.jpg",
+      "bytes": 36375,
+      "sha256": "e448b3e7ba5b008e9efe1b7e85853e59c3c0d84dff033bee02222b1fb256484b"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-01-lightmap-69b52dd9.ktx2",
+      "local": "bakes/bake-01-lightmap-69b52dd9.ktx2",
+      "bytes": 183736,
+      "sha256": "69b52dd9b0f6774baddb1194f38c1d4a55cad064b910ffb58ec1c072b3d8b55d"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-02-ao-f8901563.jpg",
+      "local": "bakes/bake-02-ao-f8901563.jpg",
+      "bytes": 35854,
+      "sha256": "f8901563633d0b8e67a26c677825305fc52c57783666f591e679c25f0d04d6d3"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-02-lightmap-420bb0f8.ktx2",
+      "local": "bakes/bake-02-lightmap-420bb0f8.ktx2",
+      "bytes": 168540,
+      "sha256": "420bb0f89e7f9250b835cbb8a5ddd0d2cdf55c94bda439c4f80b484034e7b8c2"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-03-ao-65209297.jpg",
+      "local": "bakes/bake-03-ao-65209297.jpg",
+      "bytes": 47259,
+      "sha256": "652092974e691605d08a92f93a66770b1584b567068a992cb8870b7d595448c6"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-03-lightmap-0131918c.ktx2",
+      "local": "bakes/bake-03-lightmap-0131918c.ktx2",
+      "bytes": 198452,
+      "sha256": "0131918c4aa41a2ac299638c0fd50af4cb6f415b444108c6c06cfe58f297975c"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-04-ao-4af56635.jpg",
+      "local": "bakes/bake-04-ao-4af56635.jpg",
+      "bytes": 53587,
+      "sha256": "4af566354cfcd33a10284b7d7d94791dc260f3a24f4e0c87ba064c9fdfab9a0a"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-04-lightmap-cf0d9e21.ktx2",
+      "local": "bakes/bake-04-lightmap-cf0d9e21.ktx2",
+      "bytes": 192646,
+      "sha256": "cf0d9e21d673e7733b5e5d306662c8e1d1c580802bdeea39195d45731df2d687"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-05-lightmap-d95f2f92.ktx2",
+      "local": "bakes/bake-05-lightmap-d95f2f92.ktx2",
+      "bytes": 207776,
+      "sha256": "d95f2f92963594faadd94b831b225190cc625db9ca7f8feec0034656a24f3730"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-06-ao-cb146198.jpg",
+      "local": "bakes/bake-06-ao-cb146198.jpg",
+      "bytes": 153441,
+      "sha256": "cb146198d05644b4e15e367559795ce5c09af2f7c00758f08ccd5be43cb9f8a2"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-06-lightmap-c9547c40.ktx2",
+      "local": "bakes/bake-06-lightmap-c9547c40.ktx2",
+      "bytes": 207967,
+      "sha256": "c9547c401f7e287980ba1c101ef324ad99fa4c5d475267de286c733d348e1b55"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-07-ao-28c990e3.jpg",
+      "local": "bakes/bake-07-ao-28c990e3.jpg",
+      "bytes": 32812,
+      "sha256": "28c990e3f2435105dd0a9ea89e215e6e674b77505882b4476ce0d6a0eb951902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-07-lightmap-cf08d1cc.ktx2",
+      "local": "bakes/bake-07-lightmap-cf08d1cc.ktx2",
+      "bytes": 47297,
+      "sha256": "cf08d1cc45f716b208af9828b7a6b17d45639b6a510d88479b445e06ae5b86fe"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-2A-ao-b3d5aa21.jpg",
+      "local": "bakes/bake-2A-ao-b3d5aa21.jpg",
+      "bytes": 47575,
+      "sha256": "b3d5aa216b7b773569a90ab13bf50e249bf7c693af384f6f8fd5ff030781351c"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-2A-lightmap-b661a365.ktx2",
+      "local": "bakes/bake-2A-lightmap-b661a365.ktx2",
+      "bytes": 177887,
+      "sha256": "b661a365ff7c88e12172e5652b4ad261db1cde8d10e9e3ab4826245f05078ff8"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-Chairs-lightmap-52722e14.ktx2",
+      "local": "bakes/bake-Chairs-lightmap-52722e14.ktx2",
+      "bytes": 59039,
+      "sha256": "52722e1435a272f894e1f71ca7b3ed9dec612c54644091e9e83b4749ee9af8fe"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-People_Tables-ao-964c430b.jpg",
+      "local": "bakes/bake-People_Tables-ao-964c430b.jpg",
+      "bytes": 53775,
+      "sha256": "964c430b866a88711a98a647dd397960acf92d6a789bdd018f9236a938c4b589"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-People_Tables-lightmap-eaf260f7.ktx2",
+      "local": "bakes/bake-People_Tables-lightmap-eaf260f7.ktx2",
+      "bytes": 200461,
+      "sha256": "eaf260f7bd96701d3d6b003246cb2823ae43c83624d990369771737ed7c4f63d"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-ServicesModels-lightmap-b5e56e81.ktx2",
+      "local": "bakes/bake-ServicesModels-lightmap-b5e56e81.ktx2",
+      "bytes": 196041,
+      "sha256": "b5e56e818f191455d24f69ce7ecef1474bcb25c73f662389fe66230cd3f76522"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-Showcase_Models-lightmap-bdcaf84d.ktx2",
+      "local": "bakes/bake-Showcase_Models-lightmap-bdcaf84d.ktx2",
+      "bytes": 50493,
+      "sha256": "bdcaf84da225b7c2ace41edbd59430380cf2fd04acd0f5f8313ccc0da94f8147"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-SM_library_Wood-ao-fd6bcdee.jpg",
+      "local": "bakes/bake-SM_library_Wood-ao-fd6bcdee.jpg",
+      "bytes": 210979,
+      "sha256": "fd6bcdeeb36752f8c7c50ac489f8efd0d10968b9e1c368fc54df41eb5ab8098e"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-SM_library_Wood-lightmap-7b2a6253.ktx2",
+      "local": "bakes/bake-SM_library_Wood-lightmap-7b2a6253.ktx2",
+      "bytes": 207957,
+      "sha256": "7b2a6253b126c49c5b7d3acec1dcb7e57042195b8fd442c82162a42eade29c5a"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-SM_LibraryWall_01-ao-04a99bf7.jpg",
+      "local": "bakes/bake-SM_LibraryWall_01-ao-04a99bf7.jpg",
+      "bytes": 133045,
+      "sha256": "04a99bf7d569748e2cecdc303ef1c00da539de8b1bddd902acd91d40d8f00181"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-SM_LibraryWall_01-lightmap-0eaa42a6.ktx2",
+      "local": "bakes/bake-SM_LibraryWall_01-lightmap-0eaa42a6.ktx2",
+      "bytes": 151152,
+      "sha256": "0eaa42a640db806fb6bb608980ee29a5e7648120223efe321b6259f48c05638f"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-SM_Roof-lightmap-3b7e575f.ktx2",
+      "local": "bakes/bake-SM_Roof-lightmap-3b7e575f.ktx2",
+      "bytes": 58137,
+      "sha256": "3b7e575f3cbc318693be8b68bdd94f5be8c2878d4322be74eaba3007e877357a"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/bake-SM_RoofMetallic-lightmap-818ff320.ktx2",
+      "local": "bakes/bake-SM_RoofMetallic-lightmap-818ff320.ktx2",
+      "bytes": 52423,
+      "sha256": "818ff32018704c8fe52d3e2cade969a0a34424210659f3b704a1d17df5524eba"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/character-arms-de19ba86.png",
+      "local": "textures/character-arms-de19ba86.png",
+      "bytes": 62045,
+      "sha256": "de19ba86ce311586a5edfc64aab81503dc8fe41167ffc03cea868673e08d9c24"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/character-body-a791b664.webp",
+      "local": "textures/character-body-a791b664.webp",
+      "bytes": 18508,
+      "sha256": "a791b6644dc162a9c81da22ee0bdbb76de1ff3b65f6eb1ccf4d79eeae57e087b"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/character-comic-5b7b0e61.jpg",
+      "local": "textures/character-comic-5b7b0e61.jpg",
+      "bytes": 56590,
+      "sha256": "5b7b0e61f84c1c9add1fbf4b8dd8b9a18597367104a490aba97d369080f263be"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/character-faces-3f09fa28.webp",
+      "local": "textures/character-faces-3f09fa28.webp",
+      "bytes": 154484,
+      "sha256": "3f09fa286d5fa0af703228161920f4ede6ed884327ec45980f6203b7115ddfce"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/lamp-extraLightmap-94076bfb.ktx2",
+      "local": "textures/lamp-extraLightmap-94076bfb.ktx2",
+      "bytes": 202764,
+      "sha256": "94076bfb8aed1f54a59e78347c6d3af03dfa04730f82a923c9453836c3608340"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/mapTextures-cityDay-e9e54551.png",
+      "local": "textures/mapTextures-cityDay-e9e54551.png",
+      "bytes": 347891,
+      "sha256": "e9e545517b79ba0e325bb3e35cc9ed27e7bbcd5fb8b80988433a888a6801d0b3"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/mapTextures-cityNight-c8f18e8b.png",
+      "local": "textures/mapTextures-cityNight-c8f18e8b.png",
+      "bytes": 333513,
+      "sha256": "c8f18e8b34870d68487d1e89b8e6ba9cd9edc543057bc26eaa03401a1864554d"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/mapTextures-moon-dfc2b94b.png",
+      "local": "textures/mapTextures-moon-dfc2b94b.png",
+      "bytes": 352454,
+      "sha256": "dfc2b94ba381efc8224449d5de21da13cc9817a4ef228d108e438b42b596153b"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/mapTextures-rain-d1b1ba0b.jpg",
+      "local": "textures/mapTextures-rain-d1b1ba0b.jpg",
+      "bytes": 33679,
+      "sha256": "d1b1ba0b5a3d8fe82e53ad3d148eaeedee6c0e4c46883d52ec06235297218902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_07_02-4e664cc8.webp",
+      "local": "textures/matcap-SM_07_02-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_EDGLRD-4e664cc8.webp",
+      "local": "textures/matcap-SM_EDGLRD-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_KissBag_METAL-4e664cc8.webp",
+      "local": "textures/matcap-SM_KissBag_METAL-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_MateMetallic-4e664cc8.webp",
+      "local": "textures/matcap-SM_MateMetallic-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_MrBeast-4e664cc8.webp",
+      "local": "textures/matcap-SM_MrBeast-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_Nextjs-c8ecd274.jpg",
+      "local": "textures/matcap-SM_Nextjs-c8ecd274.jpg",
+      "bytes": 5972,
+      "sha256": "c8ecd2743c3625c6bbce3f06bc91f0bd2ff8d6eb43a1a08e2b29d51aa63829b6"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_NextjsMetallic-4e664cc8.webp",
+      "local": "textures/matcap-SM_NextjsMetallic-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_ScreenPatas_Glass-dffa5eb9.webp",
+      "local": "textures/matcap-SM_ScreenPatas_Glass-dffa5eb9.webp",
+      "bytes": 11072,
+      "sha256": "dffa5eb9a2132a2b31f9ad2464670de9a27ca3149c52480aab67be2e6609c75a"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_SOTD_Glass_02-dffa5eb9.webp",
+      "local": "textures/matcap-SM_SOTD_Glass_02-dffa5eb9.webp",
+      "bytes": 11072,
+      "sha256": "dffa5eb9a2132a2b31f9ad2464670de9a27ca3149c52480aab67be2e6609c75a"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_SOTD_Glass-dffa5eb9.webp",
+      "local": "textures/matcap-SM_SOTD_Glass-dffa5eb9.webp",
+      "bytes": 11072,
+      "sha256": "dffa5eb9a2132a2b31f9ad2464670de9a27ca3149c52480aab67be2e6609c75a"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_TermoMetallic-4e664cc8.webp",
+      "local": "textures/matcap-SM_TermoMetallic-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_VercelGeistGlass-e33b0ff5.webp",
+      "local": "textures/matcap-SM_VercelGeistGlass-e33b0ff5.webp",
+      "bytes": 3998,
+      "sha256": "e33b0ff5bad62cad25f3d53fbf71082207f3c4031a20f7360b8f18c488ea76ef"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_VercelShipGlass-e33b0ff5.webp",
+      "local": "textures/matcap-SM_VercelShipGlass-e33b0ff5.webp",
+      "bytes": 3998,
+      "sha256": "e33b0ff5bad62cad25f3d53fbf71082207f3c4031a20f7360b8f18c488ea76ef"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_WebbyKidSuper-4e664cc8.webp",
+      "local": "textures/matcap-SM_WebbyKidSuper-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/matcap-SM_WebbyMrBeast-4e664cc8.webp",
+      "local": "textures/matcap-SM_WebbyMrBeast-4e664cc8.webp",
+      "bytes": 5062,
+      "sha256": "4e664cc8222f9879704e7e6f7b563b6081185b91ed774d50dab2765ca8cf9902"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/pet-boston-0edf2bad.webp",
+      "local": "textures/pet-boston-0edf2bad.webp",
+      "bytes": 32416,
+      "sha256": "0edf2bad401378e32d969beff8abc7406cbf097368ec312fa0b93ffc7192e12c"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/pet-pure-7cb58bcc.webp",
+      "local": "textures/pet-pure-7cb58bcc.webp",
+      "bytes": 31618,
+      "sha256": "7cb58bcc2cda1223f3363499ecccb7ac9c67c681545720d894489d178e3434a6"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/reflex-SM_PB_Glass2_4-a1569408.webp",
+      "local": "textures/reflex-SM_PB_Glass2_4-a1569408.webp",
+      "bytes": 14890,
+      "sha256": "a15694089378f1e9994d7cf40e4d00caae5be1505467b7cce5d2f4c618062941"
+    },
+    {
+      "source": "https://basement.studio/3d/video/video-DL_Screen-413df502.mp4",
+      "local": "video/video-DL_Screen-413df502.mp4",
+      "bytes": 150402,
+      "sha256": "413df502d606cc208096643dcfa47ba90ae93dd42d5fd2932390f2f75101d20d"
+    },
+    {
+      "source": "https://basement.studio/3d/video/video-SM_OBJ001-774b0433.mp4",
+      "local": "video/video-SM_OBJ001-774b0433.mp4",
+      "bytes": 120142,
+      "sha256": "774b04332038139b55c6dce5019809e0667ffee8e75cb5ac58e3e93da3ef448d"
+    },
+    {
+      "source": "https://basement.studio/3d/video/video-SM_PeopleMonitorA-24a379df.mp4",
+      "local": "video/video-SM_PeopleMonitorA-24a379df.mp4",
+      "bytes": 236594,
+      "sha256": "24a379df98cb90c5d7758d1498d6c7d0883f4e805589166c99f31b1ab35173e5"
+    },
+    {
+      "source": "https://basement.studio/3d/video/video-SM_PeopleMonitorD-3d411157.mp4",
+      "local": "video/video-SM_PeopleMonitorD-3d411157.mp4",
+      "bytes": 59775,
+      "sha256": "3d411157585d7a85982db65a313e578489f92a1038a85e66521776bda9d9474d"
+    },
+    {
+      "source": "https://basement.studio/3d/video/video-SM_ScreenPatas-1e8af958.mp4",
+      "local": "video/video-SM_ScreenPatas-1e8af958.mp4",
+      "bytes": 41369,
+      "sha256": "1e8af95801324fb6274727f6bf55894c117b20e9e1eaed5afe192f6837e34798"
+    },
+    {
+      "source": "https://basement.studio/3d/video/video-SM_TvScreen_1-7ab9d38c.mp4",
+      "local": "video/video-SM_TvScreen_1-7ab9d38c.mp4",
+      "bytes": 99024,
+      "sha256": "7ab9d38c836cecc88d91cafaf6897493f1638f45c5a97798666f1320362425a7"
+    },
+    {
+      "source": "https://basement.studio/_next/static/immutable/media/caa3a2e1cccd8315-s.p.0zr6hhvz-h9nw.woff2",
+      "local": "fonts/geist-latin.woff2",
+      "bytes": 29288,
+      "sha256": "9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608"
+    },
+    {
+      "source": "https://basement.studio/_next/static/immutable/media/797e433ab948586e-s.p.1v5bejj26fx9h.woff2",
+      "local": "fonts/geist-mono-latin.woff2",
+      "bytes": 23108,
+      "sha256": "5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b"
+    },
+    {
+      "source": "https://basement.studio/3d/textures/arcade-idleScreen-7c248ce4.mp4",
+      "local": "textures/arcade-idleScreen-7c248ce4.mp4",
+      "bytes": 285225,
+      "sha256": "7c248ce49c10434973216a0292c59d73c782c88ba330f5987de523d344de5070"
+    }
+  ]
+}

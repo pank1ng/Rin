@@ -1,0 +1,107 @@
+.basement-gooey-nav {
+  width: max-content;
+  max-width: calc(100% - 28px);
+  border: 1px solid #ab794951;
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, #e3a56905 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #21170ff5, #100b08f5);
+  box-shadow: inset 0 1px 0 #ffe0b31a, inset 0 -1px 0 #0009, 2px 3px 0 #0006, 0 0 14px #b9640a0d;
+  isolation: isolate;
+}
+
+.basement-gooey-nav::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #06030121 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+.basement-gooey-nav__viewport {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: inherit;
+  scrollbar-width: none;
+}
+
+.basement-gooey-nav__viewport::-webkit-scrollbar { display: none; }
+
+.basement-gooey-nav__track {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  padding: 7px;
+}
+
+.basement-gooey-nav__items {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+}
+
+.basement-gooey-nav .basement-gooey-nav__items button {
+  position: relative;
+  min-width: 44px;
+  height: 38px;
+  flex: 0 0 auto;
+  padding: 0 8px 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #88785f;
+  font: 400 12px/1 "Ark Terminal SC", "Geist Mono", monospace;
+  letter-spacing: 0;
+  text-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease, text-shadow 200ms ease;
+}
+
+.basement-gooey-nav .basement-gooey-nav__items button[data-active="true"] {
+  color: var(--basement-accent);
+  text-shadow: 0 0 10px rgba(240, 162, 89, .62), 0 0 3px #ff4d0066;
+  animation: basement-link-flash 300ms steps(2, end);
+}
+
+.basement-gooey-nav__items button[data-active="true"]::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: 3px;
+  width: 8px;
+  height: 5px;
+  background: currentColor;
+  clip-path: polygon(37.5% 0, 62.5% 0, 62.5% 20%, 75% 20%, 75% 40%, 87.5% 40%, 87.5% 60%, 100% 60%, 100% 100%, 0 100%, 0 60%, 12.5% 60%, 12.5% 40%, 25% 40%, 25% 20%, 37.5% 20%);
+  animation: basement-nav-indicator 1100ms steps(2, end) infinite;
+  pointer-events: none;
+}
+
+.basement-gooey-nav .basement-gooey-nav__items button:focus-visible { outline: 1px solid #ffd5a6; outline-offset: -3px; }
+
+.basement-preview[lang="ja"] .basement-gooey-nav__items button {
+  font-family: "Ark Terminal JP", "Ark Terminal SC", "Geist Mono", monospace;
+}
+
+@keyframes basement-nav-indicator {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .2; }
+}
+
+@media (hover: hover) {
+  .basement-gooey-nav .basement-gooey-nav__items button:not([data-active="true"]):hover { color: #cbb391; }
+}
+
+@media (pointer: coarse) {
+  .basement-gooey-nav .basement-gooey-nav__items button { height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .basement-gooey-nav .basement-gooey-nav__items button { transition: none; animation: none; }
+  .basement-gooey-nav__items button[data-active="true"]::after { animation: none; opacity: 1; }
+}
