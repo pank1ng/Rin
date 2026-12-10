@@ -39,10 +39,9 @@ const binding=settings.bindings?.find(b=>b.name==='DB')
 if(binding?.id!==database.uuid) throw new Error('Worker DB binding mismatch; refusing deployment')
 const deployments=await cf('/workers/scripts/'+encodeURIComponent(worker)+'/deployments')
 const content=await fetch('https://api.cloudflare.com/client/v4/accounts/'+account+'/workers/scripts/'+encodeURIComponent(worker)+'/content',{headers:{Authorization:'Bearer '+token}})
-const liveWorkerCodeAvailable=content.ok
-if(liveWorkerCodeAvailable) await fs.writeFile(path.join(work,'worker-content.bin'),Buffer.from(await content.arrayBuffer()))
-else console.log('Running Worker source endpoint unavailable; deployment IDs plus source commit are the rollback point')
-await fs.writeFile(path.join(work,'cloudflare-config.json'),JSON.stringify({pages,settings,deployments,workerContentType:content.headers.get('content-type'),liveWorkerCodeAvailable},null,2))
+if(!content.ok) throw new Error('Cannot back up the running Worker code')
+await fs.writeFile(path.join(work,'worker-content.bin'),Buffer.from(await content.arrayBuffer()))
+await fs.writeFile(path.join(work,'cloudflare-config.json'),JSON.stringify({pages,settings,deployments,workerContentType:content.headers.get('content-type')},null,2))
 const countResult=await cf('/d1/database/'+database.uuid+'/query',{sql:'SELECT (SELECT count(*) FROM feeds) AS articles, (SELECT count(*) FROM users) AS users, (SELECT count(*) FROM hashtags) AS categories',params:[]})
 let bookmark, signed
 for(let i=0;i<120;i++) {
