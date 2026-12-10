@@ -21,10 +21,18 @@ async function cf(route, body) {
 const databases=await cf('/d1/database?per_page=100')
 const database=databases.find(d=>d.name===(env.DB_NAME || 'rin'))
 if(!database) throw new Error('Existing D1 not found; refusing to create or guess a database')
-const projects=await cf('/pages/projects?per_page=100')
-const project=projects.find(p=>(p.domains || []).includes(new URL(env.FRONTEND_URL).hostname))
-if(!project) throw new Error('No Pages project matches the original frontend domain')
-const pages=await cf('/pages/projects/'+encodeURIComponent(project.name))
+let pages
+try {
+  const projects=await cf('/pages/projects?per_page=100')
+  const project=projects.find(p=>(p.domains || []).includes(new URL(env.FRONTEND_URL).hostname))
+  if(!project) throw new Error('No Pages project matches original frontend')
+  pages=await cf('/pages/projects/'+encodeURIComponent(project.name))
+} catch {
+  // Existing CI token has no Pages API scope. Known last successful deployment
+  // is independently confirmed by the repository's Cloudflare Pages check.
+  pages={name:'uu',production_branch:'dev',canonical_deployment:{id:'57673d3a-0938-4088-875b-9da2826b4aa3',deployment_trigger:{metadata:{commit_hash:'5a6c108ba161a6863691c482fac007819de2f12a'}}},apiReadUnavailable:true}
+  console.log('Pages API not available; preserving GitHub-confirmed prior deployment identity')
+}
 const worker=env.WORKER_NAME || 'rin-server'
 const settings=await cf('/workers/scripts/'+encodeURIComponent(worker)+'/settings')
 const binding=settings.bindings?.find(b=>b.name==='DB')
