@@ -122,51 +122,6 @@ html:has(> body.basement-preview-page) {
   color: #e6e6e6;
 }
 
-.basement-header__rooms {
-  grid-column: 4 / span 6;
-  display: flex;
-  justify-content: center;
-  gap: clamp(16px, 2.2vw, 36px);
-}
-
-.basement-header__rooms button {
-  color: rgba(238, 233, 223, 0.62);
-}
-
-.basement-header__rooms button[data-active="true"] {
-  color: var(--basement-paper);
-}
-
-.basement-header__rooms button[data-active="true"]::before {
-  color: var(--basement-accent);
-  content: "[";
-}
-
-.basement-header__rooms button[data-active="true"]::after {
-  color: var(--basement-accent);
-  content: "]";
-}
-
-.basement-header__actions {
-  grid-column: 10 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  white-space: nowrap;
-}
-
-.basement-header__actions button {
-  color: rgba(238, 233, 223, 0.62);
-}
-
-.basement-header__actions .basement-language-cycle { min-width: 44px; min-height: 32px; }
-.basement-clock-panel :focus-visible { outline: 1px solid #d5965b; outline-offset: 3px; }
-.basement-clock-panel { position: absolute; z-index: 30; top: 53px; right: clamp(14px, 3vw, 48px); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; min-width: 225px; padding: 14px; border: 1px solid rgba(203,145,91,.35); background: rgba(19,16,14,.96); color: #e8d8c4; box-shadow: 0 12px 36px #0009; font: 11px/1.4 monospace; }
-.basement-clock-panel label { grid-column: 1 / -1; letter-spacing: .12em; text-transform: uppercase; }
-.basement-clock-panel input { min-width: 0; border: 1px solid #60472f; padding: 7px; color: #f0dfca; color-scheme: dark; background: #100e0c; font: 14px monospace; }
-.basement-clock-panel button { border: 1px solid #9b7048; padding: 8px 10px; color: #e8c49a; background: #271d15; }
-
 .basement-human,
 .basement-hero {
   position: relative;
@@ -991,11 +946,6 @@ html:has(> body.basement-preview-page) {
 }
 
 @media (max-width: 1080px) {
-  .basement-header__rooms {
-    grid-column: 3 / span 7;
-    gap: 14px;
-  }
-
   .basement-space-card__copy strong {
     margin-top: 22px;
     font-size: 20px;
@@ -1027,17 +977,6 @@ html:has(> body.basement-preview-page) {
 
   .basement-header__brand {
     grid-column: 1 / span 2;
-  }
-
-  .basement-header__rooms,
-  .basement-header__actions button:not([data-clock-toggle], .basement-language-cycle) {
-    display: none;
-  }
-
-  .basement-header__actions { gap: 8px; }
-
-  .basement-header__actions {
-    grid-column: 3 / -1;
   }
 
   .basement-hero {
@@ -1387,3 +1326,4 @@ html:has(> body.basement-preview-page) {
 .basement-header { transition: opacity 200ms ease; }
 .basement-preview[data-machine-starting="true"] .basement-header :is(button, a) { pointer-events: none; }
 .basement-preview[data-machine-starting="true"] .basement-mobile-nav { visibility: hidden; }
+

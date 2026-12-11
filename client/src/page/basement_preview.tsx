@@ -25,7 +25,7 @@ import { BasementGooeyNav } from '../components/basement/basement_gooey_nav'
 import { BasementAreaPages } from '../components/basement/basement_area_pages'
 import { BasementAreaLoading, type AreaFlight } from '../components/basement/basement_area_loading'
 import { roomFromSearch, urlWithRoom } from '../components/basement/basement_room_url'
-import { BasementLightSwitch } from '../components/basement/basement_light_switch'
+import { BasementMuseMenu } from '../components/basement/basement_muse_menu'
 import { useBasementVinyl } from '../components/basement/use_basement_vinyl'
 import { MACHINE_BOOT_END } from '../components/basement/basement_machine_boot'
 import type { ScreenQuad } from '../components/basement/basement_crt_projection'
@@ -33,7 +33,7 @@ import { readLocalPosts } from '../components/basement/basement_terminal_fs'
 import { SOYVERSE_MARK_PATH, SOYVERSE_NAME } from '../components/basement/basement_brand_wordmark'
 import { usePageBodyClass } from '../hooks/usePageBodyClass'
 import { BASEMENT_LANGUAGES, getBasementLanguage, ROOM_NAMES, type BasementLanguage } from '../components/basement/basement_locale'
-import { clockTime, offsetForClock, readClockOffset, saveClockOffset } from '../components/basement/basement_clock'
+import { readClockOffset } from '../components/basement/basement_clock'
 import './basement_preview.css'
 import '../components/basement/basement_area_pages.css'
 import '../components/basement/basement_reactbits.css'
@@ -168,9 +168,7 @@ export function BasementPreviewPage() {
   const authStatus = useContext(ProfileStatusContext)
   const [activeId, setActiveId] = useState<BasementRoomId>(() => roomFromSearch(window.location.search))
   const [language, setLanguage] = useState<BasementLanguage>(getBasementLanguage)
-  const [clockOffset, setClockOffset] = useState(readClockOffset)
-  const [clockPanelOpen, setClockPanelOpen] = useState(false)
-  const [clockNow, setClockNow] = useState(() => Date.now())
+  const [clockOffset] = useState(readClockOffset)
   const [lightTheme, setLightTheme] = useState(() => {
     try { return localStorage.getItem('soyverse-basement-page-theme') === 'light' } catch { return false }
   })
@@ -214,9 +212,9 @@ export function BasementPreviewPage() {
   }, [activeId, machineRoom, displayMode])
 
   const languageCopy = {
-    'zh-CN': { nav: '地下室导航', back: '离开地下室', language: '语言', clock: '时间设置', intro: '把收藏、旅途与创作，放进一个可以走进去的空间。', lead: 'Soyverse 是一个可以走进去的博客：用空间连接收藏与写作，在 HUMAN 与 MACHINE 之间读到同一份内容。', spaces: '每一类记忆，都有自己的房间。', notes: '空间背后的记录。', showTime: '调整墙钟', setTime: '设定时间', openSpace: '开放展位', room: '房间', level: '楼层', state: '状态', preview: '本地预览' },
-    en: { nav: 'Basement navigation', back: 'Leave basement', language: 'Language', clock: 'Clock settings', intro: 'Put collections, journeys, and creations in a place you can walk into.', lead: 'Soyverse is a blog you can walk into: a space for collections and writing, with the same content in HUMAN and MACHINE.', spaces: 'Every kind of memory deserves its own room.', notes: 'Notes behind the space.', showTime: 'Set wall clock', setTime: 'Set time', openSpace: 'OPEN SPACE', room: 'ROOMS', level: 'LEVELS', state: 'STATE', preview: 'LOCAL PREVIEW' },
-    ja: { nav: '地下室ナビゲーション', back: '地下室を出る', language: '言語', clock: '時計の設定', intro: 'コレクション、旅、創作を、歩いて入れる空間へ。', lead: 'Soyverse は歩いて入れるブログ。コレクションと執筆を空間でつなぎ、HUMAN と MACHINE で同じ記事を読めます。', spaces: '記憶の種類ごとに、自分の部屋があります。', notes: '空間の記録。', showTime: '壁時計を設定', setTime: '時刻を設定', openSpace: 'OPEN SPACE', room: 'ROOMS', level: 'LEVELS', state: '状態', preview: 'ローカルプレビュー' }
+    'zh-CN': { nav: '地下室导航', back: '离开地下室', language: '语言', intro: '把收藏、旅途与创作，放进一个可以走进去的空间。', lead: 'Soyverse 是一个可以走进去的博客：用空间连接收藏与写作，在 HUMAN 与 MACHINE 之间读到同一份内容。', spaces: '每一类记忆，都有自己的房间。', notes: '空间背后的记录。', openSpace: '开放展位', room: '房间', level: '楼层', state: '状态', preview: '本地预览' },
+    en: { nav: 'Basement navigation', back: 'Leave basement', language: 'Language', intro: 'Put collections, journeys, and creations in a place you can walk into.', lead: 'Soyverse is a blog you can walk into: a space for collections and writing, with the same content in HUMAN and MACHINE.', spaces: 'Every kind of memory deserves its own room.', notes: 'Notes behind the space.', openSpace: 'OPEN SPACE', room: 'ROOMS', level: 'LEVELS', state: 'STATE', preview: 'LOCAL PREVIEW' },
+    ja: { nav: '地下室ナビゲーション', back: '地下室を出る', language: '言語', intro: 'コレクション、旅、創作を、歩いて入れる空間へ。', lead: 'Soyverse は歩いて入れるブログ。コレクションと執筆を空間でつなぎ、HUMAN と MACHINE で同じ記事を読めます。', spaces: '記憶の種類ごとに、自分の部屋があります。', notes: '空間の記録。', openSpace: 'OPEN SPACE', room: 'ROOMS', level: 'LEVELS', state: '状態', preview: 'ローカルプレビュー' }
   }[language]
 
   const languageIndex = BASEMENT_LANGUAGES.indexOf(language)
@@ -224,24 +222,12 @@ export function BasementPreviewPage() {
     id: section.id, label: ROOM_NAMES[section.id][languageIndex]
   })), [languageIndex])
   const nextLanguageIndex = (languageIndex + 1) % BASEMENT_LANGUAGES.length
-  const languageNames = ['中文', 'English', '日本語'] as const
-  const cycleLanguage = () => {
-    const next = BASEMENT_LANGUAGES[nextLanguageIndex]
+  const changeLanguage = (next: BasementLanguage) => {
     setLanguage(next)
     try { localStorage.setItem('soyverse-basement-language', next) } catch { /* in-memory preference */ }
   }
 
-  const changeClock = (value: string) => {
-    const next = offsetForClock(value)
-    if (next === null) return
-    setClockOffset(next)
-    saveClockOffset(next)
-  }
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setClockNow(Date.now()), 1000)
-    return () => window.clearInterval(timer)
-  }, [])
+  const cycleLanguage = () => changeLanguage(BASEMENT_LANGUAGES[nextLanguageIndex])
 
   const active = useMemo(
     () => sections.find(section => section.id === activeId) ?? sections[0],
@@ -295,7 +281,6 @@ export function BasementPreviewPage() {
   const transitionRoom = (nextRoom: BasementRoomId) => {
     if (!confirmEditorNavigation()) return
     if (nextRoom === activeId || sceneTransitionRef.current || machinePending.current) return
-    setClockPanelOpen(false)
     const enterRoom = () => {
       resetAreaScroll()
       setActiveId(nextRoom)
@@ -338,7 +323,6 @@ export function BasementPreviewPage() {
   const startArcadeMachine = (initialRoom: BasementRoomId = 'room') => {
     if (machinePending.current || activeId !== 'lab' || (areaPagesRef.current?.scrollTop ?? 0) >= 4) return
     setMachineRoom(initialRoom)
-    setClockPanelOpen(false)
     machinePending.current = true
     window.scrollTo({ top: 0, behavior: 'instant' })
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -465,40 +449,18 @@ export function BasementPreviewPage() {
           </svg>
         </button>
 
-        <nav className="basement-header__rooms" aria-label={languageCopy.nav} hidden={!atTop}>
-          {primarySections.map(section => (
-            <button
-              key={section.id}
-              type="button"
-              data-active={section.id === activeId ? 'true' : 'false'}
-              aria-pressed={section.id === activeId}
-              onClick={() => requestRoom(section.id, true)}
-            >
-              {ROOM_NAMES[section.id][BASEMENT_LANGUAGES.indexOf(language)]}
-            </button>
-          ))}
-        </nav>
 
-        <div className="basement-header__actions">
-          <BasementLightSwitch light={lightTheme} language={language} onChange={changeLightTheme} />
-          <button
-            type="button"
-            className="basement-language-cycle"
-            onClick={cycleLanguage}
-            aria-label={`${languageCopy.language}: ${languageNames[languageIndex]} → ${languageNames[nextLanguageIndex]}`}
-          >
-            {languageNames[languageIndex]}
-          </button>
-          <button type="button" data-clock-toggle="true" aria-expanded={clockPanelOpen} onClick={() => setClockPanelOpen(open => !open)}>
-            {clockTime(clockOffset, clockNow).slice(0, 5)}
-          </button>
-        </div>
-        {clockPanelOpen && <form className="basement-clock-panel" onSubmit={event => { event.preventDefault(); setClockPanelOpen(false) }}>
-          <label htmlFor="basement-clock-time">{languageCopy.clock}</label>
-          <input id="basement-clock-time" type="time" value={clockTime(clockOffset, clockNow).slice(0, 5)} onChange={event => changeClock(event.target.value)} />
-          <button type="submit">{languageCopy.setTime}</button>
-        </form>}
+
       </header>}
+
+      {displayMode === 'human' && !machineStarting && <BasementMuseMenu rooms={navigationSections} active={activeId} language={language}
+        light={lightTheme} onLanguage={changeLanguage} onLight={changeLightTheme} onRoom={room => {
+          if (!confirmEditorNavigation()) return false
+          if (machinePending.current || sceneTransitionRef.current) return false
+          resetAreaScroll()
+          requestRoom(room, true)
+          return true
+        }} />}
 
       {displayMode === 'human' ? (
         <div className="basement-human">
