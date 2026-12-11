@@ -183,3 +183,19 @@
 
 
 .basement-preview .basement-header__actions > .basement-light-switch { pointer-events: auto; }
+
+/* Touch screens have no mouse-edge hover. Reveal only in the 2D content,
+   keep the original drag/release spring and hide during loader/3D handoff. */
+@media (hover: none), (pointer: coarse) {
+  .basement-preview:not([data-machine-starting="true"]):not([data-area-loading="true"]) .basement-page-flips[data-in-content="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    right: max(20px, calc(env(safe-area-inset-right) + 12px));
+  }
+}
+.basement-preview:not([data-machine-starting="true"]):not([data-area-loading="true"]) .basement-page-flips[data-in-content="true"]:focus-within {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}

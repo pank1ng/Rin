@@ -1,0 +1,46 @@
+/* React Bits choreography retained; Soyverse's warm CRT palette and row inversion. */
+.basement-muse.fixed-wrapper { z-index: 90; width: 100%; height: 100svh; --muse-bg: #11100e; --muse-fg: #eae5d9; --muse-line: #eae5d92e; }
+.basement-preview[data-page-theme="light"] .basement-muse { --muse-bg: #edeae1; --muse-fg: #15130f; --muse-line: #15130f30; }
+.basement-muse .staggered-menu-header { justify-content: flex-end; height: var(--area-header-height, 48px); padding: 0 18px; }
+.basement-muse .sm-toggle { min-height: 34px; gap: 10px; font: 600 12px/1 Geist, sans-serif; pointer-events: auto; }
+.basement-muse .sm-toggle:hover { color: #e4aa77 !important; }
+.basement-muse .sm-backdrop { position: absolute; inset: var(--area-header-height, 48px) 0 0; width: 100%; background: #0008; border: 0; pointer-events: auto; cursor: default; }
+.basement-muse .staggered-menu-panel, .basement-muse .sm-prelayers { width: min(520px, 100%); }
+.basement-muse .staggered-menu-panel { top: var(--area-header-height, 48px); height: calc(100% - var(--area-header-height, 48px)); padding: clamp(20px, 4vh, 46px) 24px 26px; background: var(--muse-bg); color: var(--muse-fg); border-left: 1px solid var(--muse-line); backdrop-filter: none; }
+.basement-muse:not([data-open]) .staggered-menu-panel { pointer-events: none; visibility: hidden; transition: visibility 0s .34s; }
+.basement-muse[data-open] .staggered-menu-panel { visibility: visible; }
+.basement-muse .sm-panel-inner { gap: 26px; min-height: min-content; }
+.basement-muse .sm-panel-list { gap: 0; }
+.basement-muse .sm-panel-itemWrap { border-bottom: 1px solid var(--muse-line); }
+.basement-muse .sm-panel-item, .basement-muse__setting-toggle, .basement-muse__languages button { position: relative; isolation: isolate; overflow: hidden; color: var(--muse-fg); background: transparent; transition: color .2s ease, background-color .24s ease; text-decoration: none; }
+.basement-muse .sm-panel-item { display: block; padding: 11px 48px 11px 12px; font: 550 clamp(25px, 3.8vh, 42px)/1.18 Geist, "Microsoft YaHei", sans-serif; letter-spacing: -.04em; }
+.basement-muse .sm-panel-item::before, .basement-muse__setting-toggle::before, .basement-muse__languages button::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--muse-fg); transform: scaleY(0); transform-origin: bottom; transition: transform .24s cubic-bezier(.2,.8,.2,1); }
+.basement-muse .sm-panel-item:is(:hover,:focus-visible,[aria-current="page"]), .basement-muse__setting-toggle:is(:hover,:focus-visible,[aria-expanded="true"]), .basement-muse__languages button:is(:hover,:focus-visible,[aria-pressed="true"]) { color: var(--muse-bg); background-color: var(--muse-fg); }
+.basement-muse .sm-panel-item:is(:hover,:focus-visible,[aria-current="page"])::before, .basement-muse__setting-toggle:is(:hover,:focus-visible,[aria-expanded="true"])::before, .basement-muse__languages button:is(:hover,:focus-visible,[aria-pressed="true"])::before { transform: scaleY(1); }
+.basement-muse .sm-panel-list[data-numbering] .sm-panel-item::after { top: 18px; right: 13px; color: currentColor; font: 10px/1.4 "Geist Mono", monospace; letter-spacing: 0; }
+.basement-muse :is(a,button):focus-visible { outline: 1px solid #d58b52; outline-offset: -2px; }
+.basement-muse__settings { border-block: 1px solid var(--muse-line); }
+.basement-muse__setting-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 12px; text-align: left; cursor: pointer; font: 600 14px/1.4 "Geist Mono", monospace !important; }
+.basement-muse__setting-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 12px; font: 12px/1.6 "Geist Mono", monospace; }
+.basement-muse__setting-row small { margin-inline-start: 8px; opacity: .6; }
+.basement-muse__languages { display: flex; gap: 8px; border: 0; margin: 0; padding: 6px 12px 12px; min-width: 0; }
+.basement-muse__languages legend { margin-bottom: 9px; font: 12px/1.7 "Geist Mono", monospace; }
+.basement-muse__languages button { padding: 8px 10px; border: 1px solid var(--muse-line); cursor: pointer; font: 12px/1.5 "Geist Mono", monospace; }
+.basement-muse__note { padding: 0 12px 12px; font: 10px/1.7 "Geist Mono", monospace; opacity: .55; margin: 0; }
+@media(max-width:900px) { .basement-muse .staggered-menu-header { height: var(--area-header-height, 48px); padding-inline: 14px; } .basement-muse .staggered-menu-panel { top: var(--area-header-height, 48px); height: calc(100% - var(--area-header-height, 48px)); } .basement-muse .sm-backdrop { top: var(--area-header-height, 48px); } }
+@media(max-width:520px) { .basement-muse .staggered-menu-panel { padding: 16px 18px 24px; } }
+@media(prefers-reduced-motion:reduce) { .basement-muse *, .basement-muse *::before { transition-duration: 0s !important; } }
+
+.basement-muse .sm-panel-itemLabel, .basement-muse__setting-toggle > span, .basement-muse__languages button > span { position: relative; z-index: 1; }
+.basement-muse .sm-panel-list[data-numbering] .sm-panel-item::after { z-index: 1; }
+.basement-muse .sm-prelayers { top: var(--area-header-height, 48px); }
+@media(max-width:900px) { .basement-muse .sm-prelayers { top: var(--area-header-height, 48px); } }
+
+.basement-preview[data-page-theme="light"] .basement-muse .sm-toggle { color: #15130f !important; }
+
+/* Use one shared panel width/anchor for every moving layer. This overrides
+   upstream mobile left:0 so resizing cannot separate the panel from its layers. */
+.basement-muse.fixed-wrapper { --muse-panel-width: min(520px, 100vw); }
+.basement-muse .staggered-menu-panel,
+.basement-muse .sm-prelayers { width: var(--muse-panel-width) !important; left: auto !important; right: 0 !important; }
+@media(max-width:1080px) { .basement-muse.fixed-wrapper { --muse-panel-width: 100vw; } }
