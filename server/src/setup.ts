@@ -36,6 +36,7 @@ export function setup() {
                 aot: false,
                 name: 'jwt',
                 secret: jwt_secret,
+                exp: '7d',
                 schema: t.Object({
                     id: t.Integer(),
                 })
@@ -47,14 +48,6 @@ export function setup() {
                 return {};
             }
             const token = authorization.split(' ')[1]
-            if (process.env.NODE_ENV?.toLowerCase() === 'test') {
-                console.warn('Now in test mode, skip jwt verification.')
-                try {
-                    return JSON.parse(token);
-                } catch (e) {
-                    return {};
-                }
-            }
             const profile = await jwt.verify(token)
             if (!profile) {
                 return {};

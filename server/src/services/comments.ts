@@ -40,7 +40,7 @@ export function CommentService() {
                         return 'Content is required';
                     }
                     const feedId = parseInt(feed);
-                    const userId = parseInt(uid);
+                    const userId = Number(uid);
                     const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
                     if (!user) {
                         set.status = 400;
@@ -81,7 +81,7 @@ export function CommentService() {
                         set.status = 404;
                         return 'Not found';
                     }
-                    if (!admin && comment.userId !== parseInt(uid)) {
+                    if (!admin && comment.userId !== Number(uid)) {
                         set.status = 403;
                         return 'Permission denied';
                     }

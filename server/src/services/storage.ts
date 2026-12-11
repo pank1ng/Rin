@@ -25,7 +25,7 @@ export function StorageService() {
         .use(setup())
         .group('/storage', (group) =>
             group
-                .post('/', async ({ uid, set, body: { key, file } }) => {
+                .post('/', async ({ uid, admin, set, body: { key, file } }) => {
 
                     if (!endpoint) {
                         set.status = 500;
@@ -47,7 +47,11 @@ export function StorageService() {
                         set.status = 401;
                         return 'Unauthorized';
                     }
-                    const suffix = key.includes(".") ? key.split('.').pop() : "";
+                    if (!admin) { set.status = 403; return 'Permission denied'; }
+                    const formats: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp' };
+                    const suffix = formats[file.type];
+                    if (!suffix || file.size > 5 * 1024 * 1024) { set.status = 400; return 'Unsupported image or image exceeds 5 MB'; }
+                    void key;
                     const hashArray = await crypto.subtle.digest(
                         { name: 'SHA-1' },
                         await file.arrayBuffer()
@@ -55,7 +59,7 @@ export function StorageService() {
                     const hash = buf2hex(hashArray)
                     const hashkey = path.join(folder, hash + "." + suffix);
                     try {
-                        const response = await s3.send(new PutObjectCommand({ Bucket: bucket, Key: hashkey, Body: file, ContentType: file.type }))
+                        const response = await s3.send(new PutObjectCommand({ Bucket: bucket, Key: hashkey, Body: file, ContentType: file.type, ContentDisposition: 'inline' }))
                         console.info(response);
                         return `${accessHost}/${hashkey}`
                     } catch (e: any) {

@@ -8,6 +8,7 @@ import {
 } from "react-syntax-highlighter/dist/esm/styles/prism";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import gfm from "remark-gfm";
 import remarkMermaid from "../remark/remarkMermaid";
 import { remarkAlert } from "remark-github-blockquote-alert";
@@ -108,7 +109,7 @@ function CodeRenderer({ colorMode, sourceContent, ...props }: CodeRendererProps)
   );
 }
 
-export function Markdown({ content }: { content: string }) {
+export function Markdown({ content, safe = false }: { content: string; safe?: boolean }) {
   const colorMode = useColorMode();
   const [index, setIndex] = React.useState(-1);
   const slides = useRef<SlideImage[]>();
@@ -124,7 +125,14 @@ export function Markdown({ content }: { content: string }) {
       className="toc-content dark:text-neutral-300 leading-8"
       remarkPlugins={[gfm, remarkMermaid, remarkMath, remarkAlert]}
       children={content}
-      rehypePlugins={[rehypeKatex, rehypeRaw]}
+      rehypePlugins={safe ? [rehypeRaw, [rehypeSanitize, {
+        ...defaultSchema,
+        attributes: {
+          ...defaultSchema.attributes,
+          pre: [...(defaultSchema.attributes?.pre ?? []), ['className', 'mermaid_default', 'mermaid_dark', 'dark:hidden', 'dark:block', 'hidden']],
+          code: [['className', /^language-./, 'math-inline', 'math-display']]
+        }
+      }], rehypeKatex] : [rehypeKatex, rehypeRaw]}
       components={{
         img({ node, src, ...props }) {
           const offset = node!.position!.start.offset!;
@@ -342,7 +350,7 @@ export function Markdown({ content }: { content: string }) {
           return <div {...props}>{children}</div>;
         },
       }}
-    />), [colorMode, content])
+    />), [colorMode, content, safe])
 
 
 

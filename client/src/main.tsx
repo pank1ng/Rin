@@ -13,9 +13,8 @@ import './components.css'
 import { siteName } from './utils/constants'
 import { listenSystemMode } from './utils/darkModeUtils'
 import LanguageDetector from 'i18next-browser-languagedetector';
-import { ClickSpark } from './components/click_spark'
 export const endpoint = process.env.API_URL || 'http://localhost:3001'
-export const oauth_url = process.env.API_URL + '/user/github'
+export const oauth_url = endpoint.replace(/\/$/, '') + '/user/github'
 export const client = treaty<Server>(endpoint)
 listenSystemMode()
 i18n
@@ -39,21 +38,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <Helmet>
       <title>{siteName}</title>
     </Helmet>
-    <ClickSpark
-      sparkColor="var(--click-spark-color)"
-      sparkSize={9}
-      sparkCount={8}
-      distance={30}
-      duration={500}
-      randomness={0.2}
-      gravity={0.2}
-      spread={360}
-      direction={0}
-      glow={0}
-      ring={false}
-    >
-      <App />
-    </ClickSpark>
+    <App />
   </React.StrictMode>
 )
 Modal.setAppElement('#root');

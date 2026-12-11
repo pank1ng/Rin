@@ -28,6 +28,23 @@ jobs:
         with:
           bun-version: 1.2.13
 
+      - name: Validate before deployment
+        working-directory: Rin
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          bun install --frozen-lockfile
+          node node_modules/typescript/bin/tsc --noEmit -p client/tsconfig.json
+          node node_modules/typescript/bin/tsc --noEmit -p server/tsconfig.json
+          bun test client/tests
+          bun test ./server/integration/publishing.bun.ts
+          node node_modules/vitest/vitest.mjs run --root server
+          cd client
+          node ../node_modules/eslint/bin/eslint.js . --ext ts,tsx --report-unused-disable-directives --max-warnings 13
+          node ../node_modules/vite/bin/vite.js build
+          cd ..
+          node scripts/preflight.mjs
+
       - name: Deploy
         env: # Or as an environment variable
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID  }}

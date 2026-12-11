@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import Elysia from "elysia";
-import { URL } from "url";
+import { getEnv } from "../utils/di";
+import { oauthOrigin } from "../utils/oauth_origin";
 import type { DB } from "../_worker";
 import { users } from "../db/schema";
 import { setup } from "../setup";
@@ -16,19 +17,20 @@ interface GitHubUser {
 
 export function UserService() {
     const db: DB = getDB();
+    const frontend = getEnv().FRONTEND_URL;
     return new Elysia({ aot: false })
         .use(setup())
         .group('/user', (group) =>
             group
-                .get("/github", ({ oauth2, headers: { referer }, cookie: { redirect_to } }) => {
-                    if (!referer) {
-                        return 'Referer not found'
-                    }
-                    const referer_url = new URL(referer)
-                    redirect_to.value = `${referer_url.protocol}//${referer_url.host}`
+                .get("/github", ({ oauth2, set, request, headers: { referer }, cookie: { redirect_to } }) => {
+                    const origin = oauthOrigin(new URL(request.url).searchParams.get('return_to') || referer, frontend);
+                    if (!origin) { set.status = 403; return 'Frontend origin not allowed'; }
+                    redirect_to.set({ value: origin, httpOnly: true, sameSite: 'lax', secure: new URL(request.url).protocol === 'https:', path: '/', maxAge: 600 });
                     return oauth2.redirect("GitHub", { scopes: ["read:user"] })
                 })
                 .get("/github/callback", async ({ jwt, oauth2, set, store, cookie: { token, redirect_to } }) => {
+                    const redirect_host = oauthOrigin(redirect_to.value, frontend);
+                    if (!redirect_host) { set.status = 403; return 'Frontend origin not allowed'; }
                     const gh_token = await oauth2.authorize("GitHub");
                     // request https://api.github.com/user for user info
                     const response = await fetch("https://api.github.com/user", {
@@ -88,11 +90,11 @@ export function UserService() {
                                 }
                             }
                         });
-                    const redirect_host = redirect_to.value || ""
-                    const redirect_url = (`${redirect_host}/callback?token=${token.value}`);
-                    set.headers = {
-                        'Content-Type': 'text/html',
-                    }
+                    const redirect_url = `${redirect_host}/callback#token=${encodeURIComponent(String(token.value))}`;
+                    redirect_to.remove();
+                    set.headers['Cache-Control'] = 'no-store';
+                    set.headers['Referrer-Policy'] = 'no-referrer';
+                    set.headers['Content-Type'] = 'text/html'
                     set.redirect = redirect_url
                 }, {
                     query: githubCallbackQuerySchema
@@ -102,7 +104,7 @@ export function UserService() {
                         set.status = 403
                         return 'Permission denied'
                     }
-                    const uid_num = parseInt(uid)
+                    const uid_num = Number(uid)
                     const user = await db.query.users.findFirst({ where: eq(users.id, uid_num) })
                     if (!user) {
                         set.status = 404

@@ -1,186 +1,76 @@
-import Editor from '@monaco-editor/react';
-import { editor } from 'monaco-editor';
-import React, { useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import Loading from 'react-loading';
-import { useColorMode } from "../utils/darkModeUtils";
-import { Markdown } from "./markdown";
-import { client } from "../main";
-import { headersWithAuth } from "../utils/auth";
+import Editor, { loader } from '@monaco-editor/react'
+import * as monaco from 'monaco-editor/esm/vs/editor/editor.api'
+import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker'
+import 'monaco-editor/esm/vs/basic-languages/markdown/markdown.contribution'
+import { useRef, useState } from 'react'
+import { useColorMode } from '../utils/darkModeUtils'
+import { Markdown } from './markdown'
+import { client } from '../main'
+import { headersWithAuth } from '../utils/auth'
+import './markdown_editor.css'
+
+// Bundle Monaco and its worker locally: no runtime CDN dependency.
+self.MonacoEnvironment = { getWorker: () => new EditorWorker() }
+loader.config({ monaco })
 
 interface MarkdownEditorProps {
-  content: string;
-  setContent: (content: string) => void;
-  placeholder?: string;
-  height?: string;
+  content: string
+  setContent: (content: string) => void
+  placeholder?: string
+  height?: string
+  disabled?: boolean
 }
 
-export function MarkdownEditor({ content, setContent, placeholder = "> Write your content here...", height = "400px" }: MarkdownEditorProps) {
-  const { t } = useTranslation();
-  const colorMode = useColorMode();
-  const editorRef = useRef<editor.IStandaloneCodeEditor>();
-  const [preview, setPreview] = useState<'edit' | 'preview' | 'comparison'>('edit');
-  const [uploading, setUploading] = useState(false);
-
-  function uploadImage(file: File, onSuccess: (url: string) => void, showAlert: (msg: string) => void) {
-    client.storage.index
-      .post(
-        {
-          key: file.name,
-          file: file,
-        },
-        {
-          headers: headersWithAuth(),
-        }
-      )
-      .then(({ data, error }) => {
-        if (error) {
-          showAlert(t("upload.failed"));
-        }
-        if (data) {
-          onSuccess(data);
-        }
-      })
-      .catch((e: unknown) => {
-        console.error(e);
-        showAlert(t("upload.failed"));
-      });
-  }
-
-  const handlePaste = async (event: React.ClipboardEvent<HTMLDivElement>) => {
-    const clipboardData = event.clipboardData;
-    if (clipboardData.files.length === 1) {
-      const editor = editorRef.current;
-      if (!editor) return;
-      editor.trigger(undefined, "undo", undefined);
-      setUploading(true);
-      const myfile = clipboardData.files[0] as File;
-      uploadImage(myfile, (url) => {
-        const selection = editor.getSelection();
-        if (!selection) return;
-        editor.executeEdits(undefined, [{
-          range: selection,
-          text: `![${myfile.name}](${url})\n`,
-        }]);
-        setUploading(false);
-      }, (msg) => console.error(msg));
+export function MarkdownEditor({ content, setContent, placeholder = '> Write your content here...', height = '400px', disabled = false }: MarkdownEditorProps) {
+  const colorMode = useColorMode()
+  const editorRef = useRef<monaco.editor.IStandaloneCodeEditor>()
+  const fileInput = useRef<HTMLInputElement>(null)
+  const [preview, setPreview] = useState<'edit' | 'preview' | 'comparison'>('edit')
+  const [uploading, setUploading] = useState(false)
+  const uploadingRef = useRef(false)
+  const [error, setError] = useState('')
+  const upload = async (file: File) => {
+    const editor = editorRef.current
+    if (!editor || disabled || uploadingRef.current) return
+    if (!/^image\/(png|jpeg|gif|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) {
+      setError('请选择 PNG、JPEG、GIF 或 WebP 图片，大小不超过 5 MB。'); return
     }
-  };
-
-  function UploadImageButton() {
-    const uploadRef = useRef<HTMLInputElement>(null);
-    
-    const upChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      const files = event.currentTarget.files;
-      if (!files) return;
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        if (file.size > 5 * 1024000) {
-          alert("File too large (max 5MB)");
-          uploadRef.current!.value = "";
-        } else {
-          const editor = editorRef.current;
-          if (!editor) return;
-          const selection = editor.getSelection();
-          if (!selection) return;
-          setUploading(true);
-          uploadImage(file, (url) => {
-            setUploading(false);
-            editor.executeEdits(undefined, [{
-              range: selection,
-              text: `![${file.name}](${url})\n`,
-            }]);
-          }, (msg) => console.error(msg));
-        }
-      }
-    };
-    
-    return (
-      <button onClick={() => uploadRef.current?.click()}>
-        <input
-          ref={uploadRef}
-          onChange={upChange}
-          className="hidden"
-          type="file"
-          accept="image/gif,image/jpeg,image/jpg,image/png"
-        />
-        <i className="ri-image-add-line" />
-      </button>
-    );
+    uploadingRef.current = true; setUploading(true); setError('')
+    try {
+      const { data, error } = await client.storage.index.post({ key: file.name, file }, { headers: headersWithAuth(), fetch: { signal: AbortSignal.timeout(30000) } })
+      if (error || !data || typeof data !== 'string') throw new Error('图片上传失败，请检查登录权限及存储服务后重试。')
+      const url = new URL(data)
+      if (!['https:', 'http:'].includes(url.protocol)) throw new Error('存储服务返回的图片地址不正确。')
+      const selection = editor.getSelection()
+      if (!selection || !editor.getModel()) throw new Error('编辑器已关闭，请重新插入图片。')
+      editor.executeEdits('image-upload', [{ range: selection, text: `![${file.name.replace(/[[\]\n]/g, '')}](${url.href})\n` }])
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '图片上传失败，请重试。') }
+    finally { uploadingRef.current = false; setUploading(false) }
   }
-
-  return (
-    <div className="flex flex-col mx-4 my-2 md:mx-0 md:my-0 gap-2">
-      <div className="flex flex-row space-x-2 glass-subtle p-2">
-        <button className={`${preview === 'edit' ? "bg-white/90 dark:bg-slate-800/90 text-theme shadow-light" : "t-secondary"} rounded-full px-4 py-2 text-sm font-medium bg-button`} onClick={() => setPreview('edit')}> {t("edit")} </button>
-        <button className={`${preview === 'preview' ? "bg-white/90 dark:bg-slate-800/90 text-theme shadow-light" : "t-secondary"} rounded-full px-4 py-2 text-sm font-medium bg-button`} onClick={() => setPreview('preview')}> {t("preview")} </button>
-        <button className={`${preview === 'comparison' ? "bg-white/90 dark:bg-slate-800/90 text-theme shadow-light" : "t-secondary"} rounded-full px-4 py-2 text-sm font-medium bg-button`} onClick={() => setPreview('comparison')}> {t("comparison")} </button>
-        <div className="flex-grow" />
-        {uploading &&
-          <div className="flex flex-row space-x-2 items-center">
-            <Loading type="spin" color="#0A84FF" height={16} width={16} />
-            <span className="text-sm t-secondary">{t('uploading')}</span>
-          </div>
-        }
-      </div>
-      <div className={`grid grid-cols-1 ${preview === 'comparison' ? "sm:grid-cols-2" : ""}`}>
-        <div className={"flex flex-col " + (preview === 'preview' ? "hidden" : "")}>
-          <div className="flex flex-row justify-start mb-2">
-            <div className="ios-pill text-sm">
-              <UploadImageButton />
-            </div>
-          </div>
-          <div
-            className={"relative overflow-hidden rounded-[24px] border border-white/60 dark:border-slate-700/60"}
-            onDrop={(e) => {
-              e.preventDefault();
-              const editor = editorRef.current;
-              if (!editor) return;
-              for (let i = 0; i < e.dataTransfer.files.length; i++) {
-                const selection = editor.getSelection();
-                if (!selection) return;
-                const file = e.dataTransfer.files[i];
-                setUploading(true);
-                uploadImage(file, (url) => {
-                  setUploading(false);
-                  editor.executeEdits(undefined, [{
-                    range: selection,
-                    text: `![${file.name}](${url})\n`,
-                  }]);
-                }, (msg) => console.error(msg));
-              }
-            }}
-            onPaste={handlePaste}
-          >
-            <Editor
-              onMount={(editor, _) => {
-                editorRef.current = editor;
-              }}
-              height={height}
-              defaultLanguage="markdown"
-              className=""
-              value={content}
-              onChange={(data, _) => {
-                setContent(data ?? "");
-              }}
-              theme={colorMode === "dark" ? "vs-dark" : "light"}
-              options={{
-                wordWrap: "on",
-                fontSize: 14,
-                lineNumbers: "off",
-                dragAndDrop: true,
-                pasteAs: { enabled: false }
-              }}
-            />
-          </div>
-        </div>
-        <div
-          className={"px-6 py-4 overflow-y-scroll glass-subtle " + (preview !== 'edit' ? "" : "hidden")}
-          style={{ height: height }}
-        >
-          <Markdown content={content ? content : placeholder} />
-        </div>
-      </div>
+  return <div className="soy-markdown-editor">
+    <div className="soy-markdown-editor__toolbar" role="toolbar" aria-label="Markdown 编辑工具">
+      {([['edit', '编辑'], ['preview', '预览'], ['comparison', '对照']] as const).map(([mode, label]) =>
+        <button type="button" key={mode} aria-pressed={preview === mode} onClick={() => setPreview(mode)}>{label}</button>)}
+      <button type="button" disabled={disabled || uploading} onClick={() => fileInput.current?.click()}>上传图片</button>
+      <input ref={fileInput} hidden type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={event => {
+        const file = event.target.files?.[0]; event.target.value = ''; if (file) void upload(file)
+      }} />
+      {uploading && <span role="status">上传中…</span>}
     </div>
-  );
+    {error && <p role="alert">{error}</p>}
+    <div className="soy-markdown-editor__panes" data-mode={preview}>
+      <div hidden={preview === 'preview'} onDragOver={event => event.preventDefault()} onDrop={event => {
+        if (!event.dataTransfer.files.length) return
+        event.preventDefault(); void upload(event.dataTransfer.files[0])
+      }} onPasteCapture={event => {
+        if (!event.clipboardData.files.length) return
+        event.preventDefault(); event.stopPropagation(); void upload(event.clipboardData.files[0])
+      }}>
+        <Editor onMount={editor => { editorRef.current = editor }} height={height} language="markdown" value={content}
+          onChange={value => setContent(value ?? '')} theme={colorMode === 'dark' ? 'vs-dark' : 'light'}
+          options={{ readOnly: disabled, wordWrap: 'on', fontSize: 14, lineNumbers: 'on', minimap: { enabled: false }, automaticLayout: true, scrollBeyondLastLine: false, fontFamily: 'ui-monospace, monospace', pasteAs: { enabled: false } }} />
+      </div>
+      <div className="soy-markdown-editor__preview" hidden={preview === 'edit'} style={{ height }}><Markdown safe content={content || placeholder} /></div>
+    </div>
+  </div>
 }

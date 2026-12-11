@@ -157,10 +157,9 @@ export function FeedService() {
                     })
                 })
                 .get('/:id', async ({ uid, admin, set, headers, params: { id } }) => {
-                    const id_num = parseInt(id);
-                    const cache = PublicCache();
-                    const cacheKey = `feed_${id}`;
-                    const feed = await cache.getOrSet(cacheKey, () => (db.query.feeds.findFirst({
+                    const id_num = /^\d+$/.test(id) ? Number(id) : -1;
+                    set.headers['Cache-Control'] = 'private, no-store';
+                    const feed = await db.query.feeds.findFirst({
                         where: or(eq(feeds.id, id_num), eq(feeds.alias, id)),
                         with: {
                             hashtags: {
@@ -174,7 +173,7 @@ export function FeedService() {
                                 columns: { id: true, username: true, avatar: true }
                             }
                         }
-                    })));
+                    });
                     if (!feed) {
                         set.status = 404;
                         return 'Not found';

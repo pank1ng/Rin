@@ -1,0 +1,11 @@
+.soy-markdown-editor { min-width: 0; color: var(--area-text, inherit); }
+.soy-markdown-editor__toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-block: 12px; font: 12px/1.8 ui-monospace, monospace; }
+.soy-markdown-editor__toolbar button { background: transparent; color: inherit; padding: 6px 8px; border: 1px solid var(--area-edge, #777); cursor: pointer; }
+.soy-markdown-editor__toolbar button[aria-pressed="true"] { color: var(--area-accent, #e87e40); border-color: currentColor; }
+.soy-markdown-editor button:disabled { opacity: .5; cursor: wait; }
+.soy-markdown-editor [role="alert"] { color: #d76048; }
+.soy-markdown-editor__panes { border: 1px solid var(--area-edge, #777); min-width: 0; }
+.soy-markdown-editor__panes[data-mode="comparison"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.soy-markdown-editor__preview { padding: 16px; overflow: auto; overflow-wrap: anywhere; background: var(--area-panel, transparent); }
+.soy-markdown-editor__panes > [hidden] { display: none; }
+@media(max-width:640px) { .soy-markdown-editor__panes[data-mode="comparison"] { grid-template-columns: minmax(0, 1fr); } }

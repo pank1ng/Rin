@@ -1,0 +1,44 @@
+name: Validate Soyverse release
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [codex/soyverse-release]
+permissions:
+  contents: read
+concurrency:
+  group: validate-soyverse-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      API_URL: ${{ vars.API_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.2.13
+      - run: bun install --frozen-lockfile
+      - run: node node_modules/typescript/bin/tsc --noEmit -p client/tsconfig.json
+      - run: node node_modules/typescript/bin/tsc --noEmit -p server/tsconfig.json
+      - run: bun test client/tests
+      - run: bun test ./server/integration/publishing.bun.ts
+      - run: node --test scripts/release/cache-privacy.test.mjs
+      - run: node node_modules/vitest/vitest.mjs run --root server
+      - name: Lint and build production preview
+        working-directory: client
+        run: |
+          node ../node_modules/eslint/bin/eslint.js . --ext ts,tsx --report-unused-disable-directives --max-warnings 13
+          node ../node_modules/vite/bin/vite.js build
+      - run: node scripts/preflight.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soyverse-release-preview-${{ github.run_id }}
+          path: client/dist/
+          if-no-files-found: error
+          retention-days: 14

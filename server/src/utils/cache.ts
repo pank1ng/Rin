@@ -34,6 +34,7 @@ export class CacheImpl {
             const response = await fetch(new Request(this.cacheUrl))
             const data = await response.json<any>()
             for (let key in data) {
+                if (this.type === 'cache' && key.startsWith('feed_')) continue;
                 this.cache.set(key, data[key]);
             }
             this.loaded = true;
@@ -96,6 +97,7 @@ export class CacheImpl {
     
 
     async set(key: string, value: any, save: boolean = true) {
+        if (this.type === 'cache' && key.startsWith('feed_')) return;
         if (!this.loaded)
             await this.load();
         this.cache.set(key, value);
@@ -143,7 +145,7 @@ export class CacheImpl {
         await this.s3.send(new PutObjectCommand({
             Bucket: this.env.S3_BUCKET,
             Key: cacheKey,
-            Body: JSON.stringify(Object.fromEntries(this.cache))
+            Body: JSON.stringify(Object.fromEntries([...this.cache].filter(([key]) => this.type !== 'cache' || !key.startsWith('feed_'))))
         })).then(() => {
             console.log('Cache saved');
         }).catch((e: any) => {

@@ -69,9 +69,16 @@ async function fetchPage(url: string) {
     console.log(`Fetching ${url}`);
     const page = await browser.newPage();
     await page.setUserAgent(ua);
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     const response = await page.goto(url, { waitUntil: 'networkidle2' });
+    if (new URL(url).searchParams.get('room') === 'blog') {
+        await page.waitForSelector('.basement-blog-archive', { timeout: 60000 });
+        if (new URL(url).searchParams.has('post')) await page.waitForSelector('.basement-blog-archive__markdown .toc-content', { timeout: 30000 });
+        else await page.waitForFunction(() => !document.querySelector('.basement-blog-status'), { timeout: 30000 });
+    }
     if (!response) {
         console.error(`Failed to fetch ${url}`);
+        await page.close();
         return;
     }
     if (response.ok() && response.headers()['content-type']?.includes('text/html')) {
@@ -82,6 +89,7 @@ async function fetchPage(url: string) {
             const anchors = Array.from(document.querySelectorAll('a'));
             return anchors.map(anchor => anchor.href);
         });
+        await page.close();
         for (const link of links.filter(link => (link.startsWith(baseUrl) || (containsKey != '' && link.includes(containsKey))))) {
             const linkWithoutHash = link.split('#')[0];
             if (fetchedLinks.has(linkWithoutHash)) {
@@ -90,8 +98,10 @@ async function fetchPage(url: string) {
             await fetchPage(linkWithoutHash);
         }
     }
+    if (!page.isClosed()) await page.close();
 }
 
-await fetchPage(baseUrl);
+await fetchPage(new URL('/?room=blog', baseUrl).href);
+if (!fetchedLinks.has(baseUrl)) await fetchPage(baseUrl);
 await browser.close();
 console.log('🎉All Done.');
